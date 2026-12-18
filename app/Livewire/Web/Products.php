@@ -62,6 +62,13 @@ class Products extends Component
         }
     }
 
+    public function clearFilters(): void
+    {
+        $this->categoryId = null;
+        $this->budget = null;
+        $this->resetPage();
+    }
+
     public function selectCategory(?int $id): void
     {
         $this->categoryId = $id;
