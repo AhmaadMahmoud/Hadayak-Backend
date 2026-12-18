@@ -159,11 +159,22 @@
                 </button>
 
                 {{-- Language --}}
+                @php($isAr = app()->getLocale() === 'ar')
                 <a
-                    href="{{ route('web.lang', app()->getLocale() === 'ar' ? 'en' : 'ar') }}"
-                    class="flex h-10 min-w-10 items-center justify-center rounded-lg px-1.5 text-sm font-extrabold text-mocha transition hover:bg-blush hover:text-brand"
-                    aria-label="{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}"
-                >{{ app()->getLocale() === 'ar' ? 'EN' : 'ع' }}</a>
+                    href="{{ route('web.lang', $isAr ? 'en' : 'ar') }}"
+                    class="lang-switch relative flex h-8 select-none items-center rounded-full border border-sand bg-sand/70 p-0.5 text-[11px] font-extrabold"
+                    aria-label="{{ $isAr ? 'English' : 'العربية' }}"
+                    onclick="event.preventDefault(); this.classList.add('lang-go'); const h = this.href; setTimeout(() => location = h, 230);"
+                >
+                    <span class="lang-thumb absolute inset-y-0.5 {{ $isAr ? 'start-0.5' : 'start-[36px]' }} w-[34px] rounded-full bg-surface shadow-sm"></span>
+                    <span class="relative z-10 w-[34px] text-center {{ $isAr ? 'text-brand' : 'text-mocha/50' }}">AR</span>
+                    <span class="relative z-10 w-[34px] text-center {{ $isAr ? 'text-mocha/50' : 'text-brand' }}">EN</span>
+                </a>
+                <style>
+                    .lang-switch .lang-thumb{transition:transform .22s cubic-bezier(.4,0,.2,1)}
+                    .lang-switch.lang-go .lang-thumb{transform:translateX({{ $isAr ? '-34px' : '34px' }})}
+                    [dir="ltr"] .lang-switch.lang-go .lang-thumb{transform:translateX({{ $isAr ? '34px' : '-34px' }})}
+                </style>
 
                 {{-- Cart --}}
                 <livewire:web.cart-badge />
