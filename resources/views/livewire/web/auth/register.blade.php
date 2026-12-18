@@ -1,5 +1,5 @@
 <div class="mx-auto max-w-md">
-    <div class="rounded-3xl border border-sand bg-white p-8 shadow-sm">
+    <div class="rounded-3xl border border-sand bg-surface p-8 shadow-sm">
         <div class="text-center">
             <img src="{{ asset('images/logo-red.png') }}" alt="هداياك" class="mx-auto h-14 w-auto">
             <h1 class="mt-4 text-2xl font-extrabold text-ink">انضم لعيلة هداياك 🎁</h1>

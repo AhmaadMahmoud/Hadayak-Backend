@@ -40,7 +40,7 @@
             class="space-y-3"
         >
             <div
-                class="group relative aspect-square overflow-hidden rounded-3xl border border-sand bg-white"
+                class="group relative aspect-square overflow-hidden rounded-3xl border border-sand bg-surface"
                 x-on:touchstart.passive="startX = $event.touches[0].clientX"
                 x-on:touchend="swipeEnd($event.changedTouches[0].clientX)"
             >
@@ -126,7 +126,7 @@
             @if ($inStock)
                 <div class="mt-7 flex flex-wrap items-center gap-4">
                     {{-- Qty --}}
-                    <div class="flex items-center gap-1 rounded-full border border-sand bg-white p-1">
+                    <div class="flex items-center gap-1 rounded-full border border-sand bg-surface p-1">
                         <button type="button" wire:click="incrementQty" class="flex size-9 items-center justify-center rounded-full text-brand transition hover:bg-blush" aria-label="زيادة">
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                         </button>
@@ -154,7 +154,7 @@
             @endif
 
             {{-- Delivery & policy --}}
-            <div class="mt-6 space-y-2 rounded-2xl border border-sand bg-white p-4 text-sm">
+            <div class="mt-6 space-y-2 rounded-2xl border border-sand bg-surface p-4 text-sm">
                 <p class="flex items-start gap-2 text-mocha">
                     <span aria-hidden="true">🚚</span>
                     <span>التوصيل خلال <b class="text-ink">{{ $deliverySummary }}</b>@if ($minShipping !== null) · رسوم الشحن تبدأ من <b class="text-ink">{{ number_format($minShipping) }} ج.م</b> حسب المحافظة @endif</span>
@@ -199,7 +199,7 @@
 
         {{-- فورم التقييم --}}
         @if ($canReview)
-            <div class="mt-5 rounded-3xl border border-sand bg-white p-6">
+            <div class="mt-5 rounded-3xl border border-sand bg-surface p-6">
                 <p class="text-sm font-extrabold text-ink">قيّم المنتج دا ✍️</p>
 
                 <div class="mt-4 flex items-center gap-1" x-data="{ r: $wire.entangle('myRating'), h: 0 }" dir="ltr">
@@ -252,7 +252,7 @@
         @if ($reviews->isNotEmpty())
             <div class="mt-5 space-y-3">
                 @foreach ($reviews as $review)
-                    <div class="rounded-2xl border border-sand bg-white p-5" wire:key="review-{{ $review->id }}">
+                    <div class="rounded-2xl border border-sand bg-surface p-5" wire:key="review-{{ $review->id }}">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="flex size-9 items-center justify-center rounded-full bg-blush text-sm font-extrabold text-brand">
                                 {{ mb_substr($review->user->name ?? 'ع', 0, 1) }}

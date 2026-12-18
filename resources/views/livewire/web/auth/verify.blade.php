@@ -1,5 +1,5 @@
 <div class="mx-auto max-w-md">
-    <div class="rounded-3xl border border-sand bg-white p-8 text-center shadow-sm">
+    <div class="rounded-3xl border border-sand bg-surface p-8 text-center shadow-sm">
         <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-blush text-3xl">📲</span>
         <h1 class="mt-4 text-2xl font-extrabold text-ink">أكد رقمك</h1>
         <p class="mt-1 text-sm text-mocha">بعتنالك كود على <span dir="ltr" class="font-extrabold">{{ session('web_pending_phone') }}</span></p>

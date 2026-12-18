@@ -1,7 +1,7 @@
 <div>
     @if ($success)
         {{-- نجاح --}}
-        <div class="mx-auto max-w-md rounded-3xl border border-sand bg-white p-10 text-center shadow-sm">
+        <div class="mx-auto max-w-md rounded-3xl border border-sand bg-surface p-10 text-center shadow-sm">
             <span class="mx-auto flex size-20 items-center justify-center rounded-full bg-[#E8F5E9] text-4xl">🎉</span>
             <h1 class="mt-5 text-2xl font-extrabold text-ink">طلبك وصلنا!</h1>
             <p class="mt-2 text-sm leading-relaxed text-mocha">
@@ -89,7 +89,7 @@
             <div class="space-y-4">
                 {{-- رفع الصورة --}}
                 <label
-                    class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-brand/40 bg-white p-8 text-center transition hover:border-brand hover:bg-blush/40"
+                    class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-brand/40 bg-surface p-8 text-center transition hover:border-brand hover:bg-blush/40"
                 >
                     <span class="text-3xl">📤</span>
                     <span class="text-sm font-extrabold text-ink" x-text="url ? 'تمام! تحب تغير الصورة؟ دوس تاني' : 'ارفع الصورة اللي عايزها على المنتج'"></span>
@@ -110,17 +110,17 @@
                     rows="3"
                     maxlength="1000"
                     placeholder="ملاحظاتك… (المقاس، اللون، مكان الطباعة، أي تفاصيل تانية) ✍️"
-                    class="w-full rounded-2xl border border-sand bg-white p-4 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none"
+                    class="w-full rounded-2xl border border-sand bg-surface p-4 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none"
                 ></textarea>
 
                 {{-- بيانات التواصل --}}
                 <div class="grid gap-3 sm:grid-cols-2">
                     <input type="text" wire:model="name" placeholder="الاسم"
-                        class="w-full rounded-2xl border border-sand bg-white px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
+                        class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
                     <input type="tel" wire:model="phone" placeholder="رقم الموبايل"
-                        class="w-full rounded-2xl border border-sand bg-white px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
+                        class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
                     <input type="email" wire:model="email" placeholder="البريد الإلكتروني (اختياري)" dir="ltr" style="text-align: right;"
-                        class="w-full rounded-2xl border border-sand bg-white px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none sm:col-span-2">
+                        class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none sm:col-span-2">
                 </div>
 
                 @if ($errors->any())

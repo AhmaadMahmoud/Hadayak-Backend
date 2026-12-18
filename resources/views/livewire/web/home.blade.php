@@ -77,15 +77,15 @@
 
     {{-- Highlights strip --}}
     <section class="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-white p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">🎀</span>
             <div><p class="text-xs font-extrabold text-ink sm:text-sm">تغليف مميز</p><p class="hidden text-xs text-mocha sm:block">هديتك تتقدم بشكل يليق بيها</p></div>
         </div>
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-white p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">🚚</span>
             <div><p class="text-xs font-extrabold text-ink sm:text-sm">توصيل سريع</p><p class="hidden text-xs text-mocha sm:block">لحد باب البيت في كل مصر</p></div>
         </div>
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-white p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">💌</span>
             <div><p class="text-xs font-extrabold text-ink sm:text-sm">بطاقة بكلماتك</p><p class="hidden text-xs text-mocha sm:block">رسالتك تتكتب وتوصل مع الهدية</p></div>
         </div>
@@ -130,7 +130,7 @@
                     <a
                         href="{{ route('web.products', ['category' => $category->id]) }}"
                         wire:navigate
-                        class="group flex w-28 shrink-0 snap-start flex-col items-center gap-2 rounded-2xl border border-sand bg-white p-4 text-center transition hover:-translate-y-1 hover:border-brand/30 hover:shadow-md sm:w-36 lg:w-44"
+                        class="group flex w-28 shrink-0 snap-start flex-col items-center gap-2 rounded-2xl border border-sand bg-surface p-4 text-center transition hover:-translate-y-1 hover:border-brand/30 hover:shadow-md sm:w-36 lg:w-44"
                     >
                         <span class="flex size-16 items-center justify-center overflow-hidden rounded-full bg-blush">
                             @if ($catImg)
@@ -145,10 +145,10 @@
                 </div>
 
                 {{-- Arrows --}}
-                <button type="button" x-show="! atStart" x-transition.opacity x-on:click="scroll(-1)" class="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="السابق">
+                <button type="button" x-show="! atStart" x-transition.opacity x-on:click="scroll(-1)" class="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="السابق">
                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
-                <button type="button" x-show="! atEnd" x-transition.opacity x-on:click="scroll(1)" class="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="التالي">
+                <button type="button" x-show="! atEnd" x-transition.opacity x-on:click="scroll(1)" class="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="التالي">
                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
             </div>

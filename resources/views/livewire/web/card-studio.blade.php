@@ -28,7 +28,7 @@
     >
         {{-- المعاينة الحية --}}
         <div class="lg:col-span-2">
-            <div class="rounded-2xl border border-sand bg-white p-3 sm:p-5 lg:sticky lg:top-24">
+            <div class="rounded-2xl border border-sand bg-surface p-3 sm:p-5 lg:sticky lg:top-24">
                 {{-- تبويب الوشين --}}
                 <div class="mb-3 flex items-center justify-between" data-html2canvas-ignore>
                     <div class="flex items-center gap-1 rounded-full border border-sand bg-cream p-1">
@@ -123,7 +123,7 @@
         {{-- أدوات التصميم --}}
         <div class="space-y-5">
             {{-- ١: الخلفية --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-base font-extrabold text-ink">١· اختار الخلفية</h2>
                 <div class="mt-3 grid grid-cols-6 gap-2">
                     <template x-for="(b, i) in bgs" :key="b.c">
@@ -140,7 +140,7 @@
             </div>
 
             {{-- ٢: الرسالة --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-base font-extrabold text-ink">٢· اكتب رسالتك <span class="text-xs font-bold text-mocha/60" x-text="face === 'front' ? '(الغلاف)' : '(من جوه)'"></span></h2>
                 <input
                     type="text"
@@ -178,7 +178,7 @@
                                 aria-label="لون الخط"
                             ></button>
                         </template>
-                        <label class="relative flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-sand bg-white text-xs transition hover:scale-110" title="لون مخصص">
+                        <label class="relative flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-sand bg-surface text-xs transition hover:scale-110" title="لون مخصص">
                             🎨
                             <input type="color" x-model="color" class="absolute inset-0 size-full cursor-pointer opacity-0">
                         </label>
@@ -192,11 +192,11 @@
             </div>
 
             {{-- ٣: الرسم الحر --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-extrabold text-ink">٣· ارسم بإيدك ✏️</h2>
                     <button type="button" role="switch" @click="drawMode = ! drawMode" class="relative h-6 w-11 rounded-full transition-colors" :class="drawMode ? 'bg-brand' : 'bg-sand'">
-                        <span class="absolute top-0.5 size-5 rounded-full bg-white shadow transition-all" :class="drawMode ? 'right-0.5' : 'right-[22px]'"></span>
+                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="drawMode ? 'right-0.5' : 'right-[22px]'"></span>
                     </button>
                 </div>
 
@@ -226,13 +226,13 @@
             </div>
 
             {{-- ٤: اللمسات --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-base font-extrabold text-ink">٤· اللمسة الأخيرة</h2>
 
                 <label class="mt-3 flex cursor-pointer items-center justify-between rounded-2xl bg-cream p-3.5">
                     <span class="flex items-center gap-2 text-sm font-extrabold text-ink"><span class="text-lg">✨</span> إطار دهبي فاخر</span>
                     <button type="button" role="switch" @click="gold = ! gold" class="relative h-6 w-11 rounded-full transition-colors" :class="gold ? 'bg-brand' : 'bg-sand'">
-                        <span class="absolute top-0.5 size-5 rounded-full bg-white shadow transition-all" :class="gold ? 'right-0.5' : 'right-[22px]'"></span>
+                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="gold ? 'right-0.5' : 'right-[22px]'"></span>
                     </button>
                 </label>
 

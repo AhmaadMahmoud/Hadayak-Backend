@@ -8,7 +8,7 @@
     $atMax = $cartQty >= 99 || ($product->stock !== null && $cartQty >= $product->stock);
 @endphp
 
-<div {{ $attributes->merge(['class' => 'group overflow-hidden rounded-2xl border border-sand bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg']) }}>
+<div {{ $attributes->merge(['class' => 'group overflow-hidden rounded-2xl border border-sand bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-lg']) }}>
     <a href="{{ route('web.product', $product) }}" wire:navigate class="relative block aspect-square overflow-hidden bg-sand">
         @if ($img)
             <img src="{{ $img }}" alt="{{ $product->name }}" loading="lazy" class="size-full object-cover transition duration-300 group-hover:scale-105">

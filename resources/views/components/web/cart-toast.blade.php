@@ -38,7 +38,7 @@
         x-transition:leave="transition duration-200 ease-in"
         x-transition:leave-start="translate-y-0 scale-100 opacity-100"
         x-transition:leave-end="-translate-y-2 scale-95 opacity-0"
-        class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-2xl border border-sand bg-white shadow-2xl shadow-ink/15 ring-1 ring-black/5"
+        class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-2xl border border-sand bg-surface shadow-2xl shadow-ink/15 ring-1 ring-black/5"
         role="status"
     >
         {{-- Header --}}

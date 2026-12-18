@@ -32,7 +32,30 @@
     --color-mocha: #5c403c;
     --color-sand: #f3efe7;
     --color-cream: #f9f6f1;
+    --color-surface: #ffffff;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* الوضع الليلي */
+.dark {
+    --color-surface: #231516;
+    --color-cream: #171011;
+    --color-sand: #3a2626;
+    --color-blush: #2f1b1b;
+    --color-ink: #f6ece8;
+    --color-mocha: #c9aea8;
+    color-scheme: dark;
+}
+
+/* انتشار الثيم في دايرة من زرار التبديل */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 0; }
+::view-transition-new(root) { z-index: 1; }
 
 /* نطة سلة الهدايا عند الإضافة */
 @keyframes cart-pop {

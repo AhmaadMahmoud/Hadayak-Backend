@@ -9,12 +9,33 @@
     <meta name="description" content="{{ $description }}">
     <link rel="icon" href="{{ asset('images/logo-red.png') }}" type="image/png">
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <script>
+        if (localStorage.getItem('hdk-theme') === 'dark') document.documentElement.classList.add('dark');
+        function hdkToggleTheme(ev) {
+            const root = document.documentElement;
+            const toDark = ! root.classList.contains('dark');
+            const apply = () => {
+                root.classList.toggle('dark', toDark);
+                try { localStorage.setItem('hdk-theme', toDark ? 'dark' : 'light'); } catch (e) {}
+            };
+            if (! document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+            const r = ev.currentTarget.getBoundingClientRect();
+            const x = r.left + r.width / 2, y = r.top + r.height / 2;
+            const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            document.startViewTransition(apply).ready.then(() => {
+                document.documentElement.animate(
+                    { clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+                    { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+                );
+            });
+        }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-cream font-sans text-ink antialiased">
 
     {{-- Top bar --}}
-    <header class="sticky top-0 z-40 border-b border-sand bg-white/95 backdrop-blur">
+    <header class="sticky top-0 z-40 border-b border-sand bg-surface/95 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             {{-- Logo --}}
             <a href="{{ route('web.home') }}" wire:navigate class="flex shrink-0 items-center gap-2">
@@ -58,7 +79,7 @@
                             x-transition:leave-end="opacity-0 -translate-y-2"
                             class="absolute right-0 top-full z-50 w-[580px] pt-4"
                         >
-                            <div class="overflow-hidden rounded-3xl border border-sand bg-white shadow-2xl">
+                            <div class="overflow-hidden rounded-3xl border border-sand bg-surface shadow-2xl">
                                 <p class="px-6 pb-1 pt-5 text-xs font-extrabold text-mocha/60">تسوق حسب القسم 🎁</p>
 
                                 <div class="grid grid-cols-3 gap-1 p-4">
@@ -119,6 +140,17 @@
                     </a>
                 @endauth
 
+                {{-- Dark mode --}}
+                <button
+                    type="button"
+                    onclick="hdkToggleTheme(event)"
+                    class="flex size-10 items-center justify-center rounded-lg text-mocha transition hover:bg-blush hover:text-brand"
+                    aria-label="تبديل الوضع الليلي"
+                >
+                    <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+
                 {{-- Cart --}}
                 <livewire:web.cart-badge />
 
@@ -136,7 +168,7 @@
         </div>
 
         {{-- Mobile menu --}}
-        <div id="mobile-menu" class="hidden border-t border-sand bg-white px-4 py-3 md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-sand bg-surface px-4 py-3 md:hidden">
             <nav class="flex flex-col gap-1 text-sm font-bold text-mocha">
                 <a href="{{ route('web.home') }}" wire:navigate class="rounded-lg px-3 py-2.5 hover:bg-blush hover:text-brand">الرئيسية</a>
                 <a href="{{ route('web.products') }}" wire:navigate class="rounded-lg px-3 py-2.5 hover:bg-blush hover:text-brand">المنتجات</a>
@@ -229,7 +261,7 @@
                 @endphp
                 <div class="mt-3 flex gap-2">
                     @foreach ($socials as $social)
-                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener" aria-label="{{ $social['label'] }}" class="flex size-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white hover:text-brand">
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener" aria-label="{{ $social['label'] }}" class="flex size-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-surface hover:text-brand">
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $social['icon'] !!}</svg>
                         </a>
                     @endforeach

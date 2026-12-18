@@ -5,7 +5,7 @@
         <div class="space-y-6 lg:col-span-2">
             {{-- Guest contact info --}}
             @guest
-                <div class="rounded-2xl border border-sand bg-white p-5">
+                <div class="rounded-2xl border border-sand bg-surface p-5">
                     <div class="flex items-center justify-between">
                         <h2 class="text-lg font-extrabold text-ink">👋 بياناتك</h2>
                         <a href="{{ route('web.login') }}" wire:navigate class="text-sm font-bold text-brand hover:underline">
@@ -26,7 +26,7 @@
             @endguest
 
             {{-- Delivery type --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-lg font-extrabold text-ink">الطلب دا لمين؟</h2>
                 <div class="mt-4 grid grid-cols-2 gap-3">
                     <button
@@ -67,7 +67,7 @@
             </div>
 
             {{-- Address --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-lg font-extrabold text-ink">📍 عنوان التوصيل</h2>
 
                 @if ($addresses->isNotEmpty())
@@ -138,7 +138,7 @@
             </div>
 
             {{-- Payment --}}
-            <div class="rounded-2xl border border-sand bg-white p-5">
+            <div class="rounded-2xl border border-sand bg-surface p-5">
                 <h2 class="text-lg font-extrabold text-ink">💳 وسيلة الدفع</h2>
                 <div class="mt-4 space-y-2">
                     @foreach ([
@@ -177,7 +177,7 @@
         </div>
 
         {{-- Summary --}}
-        <div class="h-fit rounded-2xl border border-sand bg-white p-5 lg:sticky lg:top-24">
+        <div class="h-fit rounded-2xl border border-sand bg-surface p-5 lg:sticky lg:top-24">
             <h2 class="text-lg font-extrabold text-ink">ملخص الطلب</h2>
             <div class="mt-4 space-y-2 border-b border-sand pb-3 text-sm">
                 @foreach ($items as $item)

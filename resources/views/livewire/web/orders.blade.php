@@ -26,7 +26,7 @@
                     href="{{ route('web.order', $order) }}"
                     wire:navigate
                     wire:key="order-{{ $order->id }}"
-                    class="block rounded-2xl border border-sand bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md"
+                    class="block rounded-2xl border border-sand bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md"
                 >
                     <div class="flex items-center justify-between">
                         <span class="text-sm font-extrabold text-ink">{{ $order->number }}</span>

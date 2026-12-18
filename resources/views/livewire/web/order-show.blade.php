@@ -6,7 +6,7 @@
     </nav>
 
     {{-- Header --}}
-    <div class="mt-5 flex items-center justify-between rounded-2xl border border-sand bg-white p-5">
+    <div class="mt-5 flex items-center justify-between rounded-2xl border border-sand bg-surface p-5">
         <div>
             <p class="text-lg font-extrabold text-ink">{{ $order->number }}</p>
             <p class="mt-1 text-xs text-mocha">{{ $order->created_at->translatedFormat('d M Y — h:i A') }}</p>
@@ -41,7 +41,7 @@
     @endif
 
     {{-- Items --}}
-    <div class="mt-5 overflow-hidden rounded-2xl border border-sand bg-white">
+    <div class="mt-5 overflow-hidden rounded-2xl border border-sand bg-surface">
         @foreach ($order->items as $item)
             <div @class(['flex items-center justify-between gap-4 p-4', 'border-t border-sand' => ! $loop->first])>
                 <div class="flex items-center gap-3">
@@ -57,7 +57,7 @@
     </div>
 
     {{-- Delivery --}}
-    <div class="mt-4 rounded-2xl border border-sand bg-white p-5">
+    <div class="mt-4 rounded-2xl border border-sand bg-surface p-5">
         @if ($order->delivery_type === 'gift')
             <p class="mb-3 rounded-xl bg-blush px-4 py-2.5 text-sm font-bold text-brand">
                 🎀 هدية لـ {{ $order->recipient_name }} — <span dir="ltr">{{ $order->recipient_phone }}</span>
@@ -75,7 +75,7 @@
     </div>
 
     {{-- Totals --}}
-    <div class="mt-4 space-y-2.5 rounded-2xl border border-sand bg-white p-5 text-sm">
+    <div class="mt-4 space-y-2.5 rounded-2xl border border-sand bg-surface p-5 text-sm">
         <div class="flex justify-between text-mocha"><span>المنتجات</span><span>{{ number_format($order->items_total) }} ج.م</span></div>
         @if ($order->wrap_price > 0)
             <div class="flex justify-between text-mocha"><span>التغليف</span><span>{{ number_format($order->wrap_price) }} ج.م</span></div>
@@ -104,7 +104,7 @@
     {{-- Cancel confirmation --}}
     @if ($confirmingCancel)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" wire:click.self="dismissCancel">
-            <div class="w-full max-w-sm rounded-3xl bg-white p-7 text-center">
+            <div class="w-full max-w-sm rounded-3xl bg-surface p-7 text-center">
                 <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-blush text-3xl">😢</span>
                 <h3 class="mt-4 text-lg font-extrabold text-ink">متأكد إنك عايز تلغي الطلب؟</h3>
                 <p class="mt-2 text-sm text-mocha">الطلب {{ $order->number }} هيتلغي وأي كميات محجوزة هترجع للمتجر.</p>
