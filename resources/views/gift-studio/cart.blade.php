@@ -1,5 +1,5 @@
 <x-web.layout title="{{ __('سلة الهدايا') }}" description="جرّب ورق التغليف والشرايط واختار ظرف الكارت. شوف شكل هديتك قبل إتمام الطلب.">
-    <link rel="stylesheet" href="{{ asset('gift-studio/style.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('gift-studio/style.css') }}?v=6">
     <b id="count" hidden></b>
 <div class="gift-studio-page">
  <div class="page-title">
@@ -42,6 +42,6 @@ window.HDK = {
 </script>
 
 <script>document.querySelectorAll('a[wire\\:navigate]').forEach(a => a.removeAttribute('wire:navigate'))</script>
-<script src="{{ asset('gift-studio/satin.js') }}?v=5"></script>
-<script src="{{ asset('gift-studio/app.js') }}?v=5"></script>
+<script src="{{ asset('gift-studio/satin.js') }}?v=6"></script>
+<script src="{{ asset('gift-studio/app.js') }}?v=6"></script>
 </x-web.layout>

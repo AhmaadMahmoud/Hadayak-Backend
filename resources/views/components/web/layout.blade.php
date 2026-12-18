@@ -42,8 +42,12 @@
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             {{-- Logo --}}
             <a href="{{ route('web.home') }}" wire:navigate class="flex shrink-0 items-center gap-2">
-                <img src="{{ asset('images/logo-red.png') }}" alt="{{ __('هداياك') }}" width="39" height="36" class="h-9 w-auto">
-                <span class="hidden text-xl font-extrabold text-brand sm:block">{{ __('هداياك') }}</span>
+                @if (app()->getLocale() === 'ar')
+                    <img src="{{ asset('images/logo-wordmark-ar.png') }}" alt="هداياك" width="614" height="154" class="h-10 w-auto">
+                @else
+                    <img src="{{ asset('images/logo-red.png') }}" alt="{{ __('هداياك') }}" width="39" height="36" class="h-9 w-auto">
+                    <span class="hidden text-xl font-extrabold text-brand sm:block">{{ __('هداياك') }}</span>
+                @endif
             </a>
 
             {{-- Nav (desktop) --}}
