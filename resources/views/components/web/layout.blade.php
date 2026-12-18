@@ -159,14 +159,14 @@
                 </button>
 
                 {{-- Language --}}
-                @php($isAr = app()->getLocale() === 'ar')
+                <?php $isAr = app()->getLocale() === 'ar'; ?>
                 <a
                     href="{{ route('web.lang', $isAr ? 'en' : 'ar') }}"
-                    class="lang-switch relative flex h-8 select-none items-center rounded-full border border-sand bg-sand/70 p-0.5 text-[11px] font-extrabold"
+                    class="lang-switch relative flex h-8 select-none items-center rounded-lg border border-sand bg-sand/70 p-0.5 text-[11px] font-extrabold"
                     aria-label="{{ $isAr ? 'English' : 'العربية' }}"
                     onclick="event.preventDefault(); this.classList.add('lang-go'); const h = this.href; setTimeout(() => location = h, 230);"
                 >
-                    <span class="lang-thumb absolute inset-y-0.5 {{ $isAr ? 'start-0.5' : 'start-[36px]' }} w-[34px] rounded-full bg-surface shadow-sm"></span>
+                    <span class="lang-thumb absolute inset-y-0.5 {{ $isAr ? 'start-0.5' : 'start-[36px]' }} w-[34px] rounded-md bg-surface shadow-sm"></span>
                     <span class="relative z-10 w-[34px] text-center {{ $isAr ? 'text-brand' : 'text-mocha/50' }}">AR</span>
                     <span class="relative z-10 w-[34px] text-center {{ $isAr ? 'text-mocha/50' : 'text-brand' }}">EN</span>
                 </a>
