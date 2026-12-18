@@ -11,6 +11,9 @@
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <script>
         if (localStorage.getItem('hdk-theme') === 'dark') document.documentElement.classList.add('dark');
+        document.addEventListener('livewire:navigated', () => {
+            document.documentElement.classList.toggle('dark', localStorage.getItem('hdk-theme') === 'dark');
+        });
         function hdkToggleTheme(ev) {
             const root = document.documentElement;
             const toDark = ! root.classList.contains('dark');
