@@ -19,7 +19,7 @@
             <div class="rounded-2xl bg-blush p-6 text-center"><span class="text-3xl">💌</span><p class="mt-2 text-sm font-extrabold text-ink">بطاقة بكلماتك</p><p class="mt-1 text-xs text-mocha">رسالتك توصل مع الهدية</p></div>
         </div>
 
-        <a href="{{ route('web.products') }}" wire:navigate class="mt-8 block rounded-full bg-brand py-4 text-center text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
+        <a href="{{ route('web.products') }}" wire:navigate class="mt-8 block rounded-lg bg-brand py-4 text-center text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
             ابدأ التسوق دلوقتي
         </a>
     </div>

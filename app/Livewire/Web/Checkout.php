@@ -194,6 +194,7 @@ class Checkout extends Component
                 'card_design_id' => WebCart::cardId(),
                 'card_message' => WebCart::cardMessage(),
                 'custom_card_image' => WebCart::customCardImage(),
+                'gift' => WebCart::gift(),
                 'payment_method' => $this->paymentMethod,
             ]);
         } catch (ValidationException $e) {

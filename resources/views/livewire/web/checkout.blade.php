@@ -215,7 +215,7 @@
                 type="button"
                 wire:click="placeOrder"
                 wire:loading.attr="disabled"
-                class="mt-5 w-full rounded-full bg-brand py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
+                class="mt-5 w-full rounded-lg bg-brand py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
             >
                 <span wire:loading.remove wire:target="placeOrder">تأكيد الطلب 🎉</span>
                 <span wire:loading wire:target="placeOrder">جاري تأكيد الطلب…</span>

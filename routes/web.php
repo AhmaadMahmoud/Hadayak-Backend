@@ -19,8 +19,11 @@ Route::get('/', Home::class)->name('web.home');
 Route::get('/products', Products::class)->name('web.products');
 Route::get('/products/{product}', ProductShow::class)->name('web.product');
 Route::get('/services/{service}', ServiceOrder::class)->name('web.service');
-Route::get('/cart', CartPage::class)->name('web.cart');
-Route::get('/card-studio', \App\Livewire\Web\CardStudio::class)->name('web.card-studio');
+Route::get('/cart', [\App\Http\Controllers\GiftCartController::class, 'index'])->name('web.cart');
+Route::get('/cart/card', [\App\Http\Controllers\GiftCartController::class, 'card'])->name('web.cart.card');
+Route::post('/cart/qty', [\App\Http\Controllers\GiftCartController::class, 'qty'])->name('web.cart.qty');
+Route::post('/cart/confirm', [\App\Http\Controllers\GiftCartController::class, 'confirm'])->name('web.cart.confirm');
+Route::redirect('/card-studio', '/cart/card')->name('web.card-studio');
 Route::get('/checkout', Checkout::class)->name('web.checkout');
 
 // ===== الحساب =====

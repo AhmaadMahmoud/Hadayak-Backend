@@ -31,7 +31,7 @@
     @endif
 
     @if ($order->payment_method === 'card' && in_array($order->payment_status, ['pending', 'failed']) && $order->status !== 'cancelled' && \App\Services\Paymob::enabled())
-        <button type="button" wire:click="payNow" wire:loading.attr="disabled" class="mt-4 w-full rounded-full bg-brand px-8 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:opacity-60">
+        <button type="button" wire:click="payNow" wire:loading.attr="disabled" class="mt-4 w-full rounded-lg bg-brand px-8 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:opacity-60">
             إتمام الدفع بالبطاقة 💳
         </button>
     @endif
@@ -110,7 +110,7 @@
                 <p class="mt-2 text-sm text-mocha">الطلب {{ $order->number }} هيتلغي وأي كميات محجوزة هترجع للمتجر.</p>
                 <div class="mt-6 flex flex-col gap-3">
                     <button type="button" wire:click="cancelOrder" wire:loading.attr="disabled"
-                        class="w-full rounded-full bg-brand py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-dark disabled:opacity-60">
+                        class="w-full rounded-lg bg-brand py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-dark disabled:opacity-60">
                         <span wire:loading.remove wire:target="cancelOrder">أيوه، الغي الطلب</span>
                         <span wire:loading wire:target="cancelOrder">جاري الإلغاء…</span>
                     </button>

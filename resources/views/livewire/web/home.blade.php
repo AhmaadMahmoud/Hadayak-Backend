@@ -60,10 +60,10 @@
                         اختار الهدية، اكتب كلماتك على بطاقة المعايدة، واحنا نغلفها ونوصلها لحد باب اللي بتحبهم — في أي مكان في مصر.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
-                        <a href="{{ route('web.products') }}" wire:navigate class="rounded-full bg-accent px-8 py-3.5 text-base font-extrabold text-brand-dark shadow-lg transition hover:brightness-105 active:scale-[0.98]">
+                        <a href="{{ route('web.products') }}" wire:navigate class="rounded-lg bg-accent px-8 py-3.5 text-base font-extrabold text-brand-dark shadow-lg transition hover:brightness-105 active:scale-[0.98]">
                             تسوق دلوقتي
                         </a>
-                        <a href="{{ route('web.about') }}" wire:navigate class="rounded-full border-2 border-white/60 px-8 py-3.5 text-base font-bold text-white transition hover:bg-white/10">
+                        <a href="{{ route('web.about') }}" wire:navigate class="rounded-lg border-2 border-white/60 px-8 py-3.5 text-base font-bold text-white transition hover:bg-white/10">
                             اعرف عننا
                         </a>
                     </div>

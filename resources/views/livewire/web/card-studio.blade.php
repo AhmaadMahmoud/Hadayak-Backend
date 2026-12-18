@@ -106,7 +106,7 @@
                                 type="button"
                                 data-html2canvas-ignore
                                 @click.stop="removeSticker(s.id)"
-                                class="absolute -top-2 -right-2 flex size-4 items-center justify-center rounded-full bg-brand text-[9px] font-bold leading-none text-white opacity-0 transition hover:opacity-100 sm:opacity-60"
+                                class="absolute -top-2 -right-2 flex size-4 items-center justify-center rounded-lg bg-brand text-[9px] font-bold leading-none text-white opacity-0 transition hover:opacity-100 sm:opacity-60"
                                 aria-label="حذف"
                             >×</button>
                         </span>
@@ -255,7 +255,7 @@
                     type="button"
                     @click="confirmCard()"
                     :disabled="saving || ! faces.front.title.trim()"
-                    class="w-full rounded-full bg-brand px-8 py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
+                    class="w-full rounded-lg bg-brand px-8 py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <span x-show="! saving">اعتماد الكارت وإضافته للطلب 💝</span>
                     <span x-show="saving">ثواني بنجهّز كارتك… 🎀</span>

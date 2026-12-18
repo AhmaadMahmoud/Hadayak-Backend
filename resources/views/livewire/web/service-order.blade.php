@@ -8,7 +8,7 @@
                 استلمنا تصميمك لخدمة "{{ $service->name }}" — فريقنا هيراجعه ويتواصل معاك على
                 <span dir="ltr" class="font-extrabold">{{ $phone }}</span> بالسعر والتفاصيل قريب جدًا.
             </p>
-            <a href="{{ route('web.home') }}" wire:navigate class="mt-7 inline-block rounded-full bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
+            <a href="{{ route('web.home') }}" wire:navigate class="mt-7 inline-block rounded-lg bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
                 ارجع للرئيسية
             </a>
         </div>
@@ -131,7 +131,7 @@
                     type="button"
                     wire:click="submit"
                     wire:loading.attr="disabled"
-                    class="w-full rounded-full bg-brand py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
+                    class="w-full rounded-lg bg-brand py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
                 >
                     <span wire:loading.remove wire:target="submit">ابعت طلبك واحنا نكلمك 🎁</span>
                     <span wire:loading wire:target="submit">ثواني…</span>

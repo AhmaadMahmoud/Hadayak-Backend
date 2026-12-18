@@ -25,7 +25,7 @@
             <button
                 type="submit"
                 wire:loading.attr="disabled"
-                class="w-full rounded-full bg-brand py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
+                class="w-full rounded-lg bg-brand py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
             >
                 <span wire:loading.remove>إنشاء الحساب</span>
                 <span wire:loading>ثواني…</span>

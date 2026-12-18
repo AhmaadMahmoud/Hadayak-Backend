@@ -140,7 +140,7 @@
                         type="button"
                         wire:click="addToCart"
                         wire:loading.attr="disabled"
-                        class="flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
+                        class="flex items-center gap-2 rounded-lg bg-brand px-8 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
                         <span wire:loading.remove wire:target="addToCart">أضف لسلة الهدايا</span>
@@ -231,7 +231,7 @@
                     type="button"
                     wire:click="submitReview"
                     wire:loading.attr="disabled"
-                    class="mt-4 rounded-full bg-brand px-8 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:opacity-60"
+                    class="mt-4 rounded-lg bg-brand px-8 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-brand-dark disabled:opacity-60"
                 >
                     <span wire:loading.remove wire:target="submitReview">انشر تقييمك</span>
                     <span wire:loading wire:target="submitReview">ثواني…</span>

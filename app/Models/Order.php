@@ -28,7 +28,7 @@ class Order extends Model
         'number', 'user_id', 'address_id', 'status',
         'delivery_type', 'recipient_name', 'recipient_phone', 'hide_invoice',
         'wrap_option_id', 'wrap_price', 'card_design_id', 'card_price', 'card_message', 'custom_card_image',
-        'payment_method', 'payment_status', 'payment_reference',
+        'payment_method', 'payment_status', 'payment_reference', 'gift_options',
         'items_total', 'delivery_fee', 'total', 'notes',
     ];
 
@@ -41,6 +41,7 @@ class Order extends Model
     {
         return [
             'hide_invoice' => 'boolean',
+            'gift_options' => 'array',
             'wrap_price' => 'decimal:2',
             'card_price' => 'decimal:2',
             'items_total' => 'decimal:2',

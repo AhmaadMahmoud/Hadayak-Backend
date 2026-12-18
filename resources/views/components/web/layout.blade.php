@@ -95,16 +95,27 @@
             {{-- Actions --}}
             <div class="flex items-center gap-2">
                 @auth
-                    <a href="{{ route('web.orders') }}" wire:navigate class="hidden rounded-full px-4 py-2 text-sm font-bold text-mocha transition hover:bg-blush hover:text-brand sm:block">
+                    <a href="{{ route('web.orders') }}" wire:navigate class="hidden rounded-lg px-4 py-2 text-sm font-bold text-mocha transition hover:bg-blush hover:text-brand sm:block">
                         طلباتي
                     </a>
                     <form method="POST" action="{{ route('web.logout') }}" class="hidden sm:block">
                         @csrf
-                        <button type="submit" class="rounded-full px-3 py-2 text-xs font-bold text-mocha/60 transition hover:text-brand">خروج</button>
+                        <button type="submit" class="rounded-lg px-3 py-2 text-xs font-bold text-mocha/60 transition hover:text-brand">خروج</button>
                     </form>
                 @else
-                    <a href="{{ route('web.login') }}" wire:navigate class="hidden rounded-full border-2 border-brand px-4 py-1.5 text-sm font-bold text-brand transition hover:bg-brand hover:text-white sm:block">
+                    <style>
+                        .login-door .door-leaf{transform-box:fill-box;transform-origin:right center;transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+                        .login-door:hover .door-leaf{transform:perspective(70px) rotateY(48deg)}
+                    </style>
+                    <a href="{{ route('web.login') }}" wire:navigate class="login-door hidden items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark sm:flex">
                         تسجيل الدخول
+                        <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 21h14M6.5 21V4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1V21" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
+                            <g class="door-leaf">
+                                <rect x="7.6" y="4.6" width="8.8" height="16.4" rx=".8" fill="#fff"/>
+                                <circle cx="10" cy="13" r="1" fill="#d81d35"/>
+                            </g>
+                        </svg>
                     </a>
                 @endauth
 
@@ -204,7 +215,7 @@
                         <a href="{{ route('web.login') }}" wire:navigate class="transition hover:text-white">تسجيل الدخول</a>
                         <a href="{{ route('web.register') }}" wire:navigate class="transition hover:text-white">حساب جديد</a>
                     @endauth
-                    <a href="{{ route('web.cart') }}" wire:navigate class="transition hover:text-white">سلة الهدايا</a>
+                    <a href="{{ route('web.cart') }}" class="transition hover:text-white">سلة الهدايا</a>
                 </nav>
             </div>
             <div>

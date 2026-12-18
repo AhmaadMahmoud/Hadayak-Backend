@@ -116,6 +116,9 @@ class OrderResource extends Resource
                             if ($record->cardDesign) {
                                 $lines[] = '💌 كارت: ' . e($record->cardDesign->name) . ' — ' . number_format((float) $record->card_price) . ' ج.م';
                             }
+                            if ($record->gift_options) {
+                                $lines[] = '🎁 ' . e(implode(' · ', (array) $record->gift_options)) . ' — تغليف ' . number_format((float) $record->wrap_price) . ' ج.م';
+                            }
                             if ($record->custom_card_image) {
                                 $url = \Illuminate\Support\Facades\Storage::disk('public')->url($record->custom_card_image);
                                 $lines[] = '🎨 كارت مخصص من تصميم العميل — ' . number_format((float) $record->card_price) . ' ج.م';

@@ -6,7 +6,7 @@
             <span class="flex size-24 items-center justify-center rounded-full bg-blush text-5xl">🎁</span>
             <p class="mt-5 text-xl font-extrabold text-ink">سلتك فاضية لسه</p>
             <p class="mt-1 text-sm text-mocha">املاها هدايا تفرّح اللي بتحبهم</p>
-            <a href="{{ route('web.products') }}" wire:navigate class="mt-6 rounded-full bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
+            <a href="{{ route('web.products') }}" wire:navigate class="mt-6 rounded-lg bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
                 تسوق دلوقتي
             </a>
         </div>
@@ -29,7 +29,7 @@
                         <p class="text-sm font-extrabold text-brand">مبروك! 🎉 التوصيل بقى مجاني على طلبك</p>
                     @endif
                     <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-sand" role="progressbar" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100">
-                        <div class="h-full rounded-full bg-brand transition-all duration-500" style="width: {{ $pct }}%"></div>
+                        <div class="h-full rounded-lg bg-brand transition-all duration-500" style="width: {{ $pct }}%"></div>
                     </div>
                 </div>
                 <div class="shrink-0 text-center">
@@ -187,7 +187,7 @@
                 <a
                     href="{{ route('web.checkout') }}"
                     wire:navigate
-                    class="mt-5 block w-full rounded-full bg-brand py-3.5 text-center text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98]"
+                    class="mt-5 block w-full rounded-lg bg-brand py-3.5 text-center text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98]"
                 >
                     إتمام الطلب
                 </a>

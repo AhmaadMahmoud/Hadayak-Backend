@@ -41,20 +41,22 @@ class PlaceOrder
             $wrap = isset($data['wrap_option_id']) ? WrapOption::find($data['wrap_option_id']) : null;
             $card = isset($data['card_design_id']) ? CardDesign::find($data['card_design_id']) : null;
             $customCard = $data['custom_card_image'] ?? null;
+            $gift = $data['gift'] ?? null; // استوديو التغليف والكارت
 
             $order = $user->orders()->create([
                 'address_id' => $data['address_id'],
                 'delivery_type' => $data['delivery_type'],
                 'recipient_name' => $data['recipient_name'] ?? null,
                 'recipient_phone' => $data['recipient_phone'] ?? null,
-                'wrap_option_id' => $wrap?->id,
-                'wrap_price' => $wrap?->price ?? 0,
-                'card_design_id' => $customCard ? null : $card?->id,
-                'card_price' => $customCard
-                    ? (float) Setting::get('custom_card_price', 0)
-                    : ($card?->price ?? 0),
+                'wrap_option_id' => $gift ? null : $wrap?->id,
+                'wrap_price' => $gift ? (float) ($gift['wrap_price'] ?? 0) : ($wrap?->price ?? 0),
+                'card_design_id' => ($gift || $customCard) ? null : $card?->id,
+                'card_price' => $gift
+                    ? (float) ($gift['card_price'] ?? 0)
+                    : ($customCard ? (float) Setting::get('custom_card_price', 0) : ($card?->price ?? 0)),
                 'card_message' => $data['card_message'] ?? null,
-                'custom_card_image' => $customCard,
+                'custom_card_image' => $gift ? ($gift['card_image'] ?? null) : $customCard,
+                'gift_options' => $gift ? ($gift['labels'] ?? null) : null,
                 'payment_method' => $data['payment_method'],
                 'delivery_fee' => $address->shippingFee(),
             ]);

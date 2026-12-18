@@ -15,7 +15,7 @@
         <div class="mt-16 flex flex-col items-center text-center">
             <span class="flex size-24 items-center justify-center rounded-full bg-blush text-5xl">📦</span>
             <p class="mt-5 text-xl font-extrabold text-ink">لسه معملتش أي طلب</p>
-            <a href="{{ route('web.products') }}" wire:navigate class="mt-6 rounded-full bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
+            <a href="{{ route('web.products') }}" wire:navigate class="mt-6 rounded-lg bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
                 ابدأ التسوق
             </a>
         </div>

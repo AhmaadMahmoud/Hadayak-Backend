@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الكارت والظرف | هداياك</title>
+<meta name="description" content="صمّم غلاف كارت الهدية والوش الداخلي، واختار لون الظرف اللي يناسب هديتك.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/alexandria-arabic-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/satin.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="preload" as="font" href="assets/fonts/aref-ruqaa-arabic-700-normal.woff2" crossorigin>
+</head>
+<body class="card-page">
+<header>
+ <div class="container header-in">
+  <button class="menu-button clear" aria-label="القائمة" data-action="menu"><i data-icon="menu"></i></button>
+  <a class="logo" href="https://hdayak.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="42" height="40" alt="">هداياك</a>
+  <nav id="menu" aria-label="التصفح الرئيسي">
+   <a href="https://hdayak.com/" target="_blank" rel="noopener">الرئيسية</a>
+   <button class="clear" data-action="products">المنتجات<i data-icon="down"></i></button>
+   <a href="https://hdayak.com/about" target="_blank" rel="noopener">عن هداياك</a>
+   <a href="https://hdayak.com/contact" target="_blank" rel="noopener">تواصل معنا</a>
+  </nav>
+  <div class="tools">
+   <a class="login" href="https://hdayak.com/login" target="_blank" rel="noopener" aria-label="تسجيل الدخول"><i data-icon="user"></i><span>تسجيل الدخول</span></a>
+   <span class="vline"></span>
+   <button class="clear basket" aria-label="عرض محتويات السلة" data-action="cart"><i data-icon="bag"></i><b id="count">2</b></button>
+  </div>
+ </div>
+</header>
+<main class="container">
+ <div class="page-title">
+  <h1>الكارت والظرف<svg viewBox="0 0 33 34" width="30" height="30" fill="none" aria-hidden="true"><path d="M26 13Q26 7 25 3M16 16 7 7M12 25 3 24" stroke="currentColor" stroke-linecap="round" stroke-width="3.7"/></svg></h1>
+  <button class="clear more" data-action="step" data-step="1"><i data-icon="box"></i>رجوع للتغليف</button>
+ </div>
+ <div id="layout" class="layout">
+  <section class="builder panel" id="builder" aria-label="تصميم الكارت واختيار الظرف">
+   <div class="tabs" role="group" aria-label="مراحل التخصيص"></div>
+   <div id="center"></div>
+   <div id="options"></div>
+  </section>
+  <aside id="summary" class="summary panel" aria-label="ملخص الطلب"></aside>
+ </div>
+ <div id="empty" hidden></div>
+</main>
+<div id="mobileBar"></div>
+<dialog id="modal"><div id="popup"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="satin.js"></script>
+<script src="studio.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -81,6 +81,10 @@ class WebCart
 
     public static function wrapPrice(): float
     {
+        if ($gift = self::gift()) {
+            return (float) ($gift['wrap_price'] ?? 0);
+        }
+
         return (float) session('webcart.wrap_price', 0);
     }
 
@@ -115,7 +119,22 @@ class WebCart
 
     public static function customCardImage(): ?string
     {
+        if ($gift = self::gift()) {
+            return $gift['card_image'] ?? null;
+        }
+
         return session('webcart.custom_card_image');
+    }
+
+    // ===== استوديو التغليف والكارت (السلة الجديدة) =====
+    public static function setGift(?array $gift): void
+    {
+        session(['webcart.gift' => $gift]);
+    }
+
+    public static function gift(): ?array
+    {
+        return session('webcart.gift');
     }
 
     public static function cardId(): ?int
@@ -125,6 +144,10 @@ class WebCart
 
     public static function cardPrice(): float
     {
+        if ($gift = self::gift()) {
+            return (float) ($gift['card_price'] ?? 0);
+        }
+
         if (self::customCardImage()) {
             return (float) session('webcart.custom_card_price', 0);
         }
