@@ -1,6 +1,6 @@
 <x-web.layout title="{{ __('الكارت والظرف') }}" description="صمّم غلاف كارت الهدية والوش الداخلي، واختار لون الظرف اللي يناسب هديتك.">
-    <link rel="stylesheet" href="{{ asset('gift-studio/style.css') }}?v=6">
-    <link rel="stylesheet" href="{{ asset('gift-studio/studio.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('gift-studio/style.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('gift-studio/studio.css') }}?v=7">
     <b id="count" hidden></b>
 <div class="gift-studio-page card-page">
  <div class="page-title">
@@ -43,7 +43,7 @@ window.HDK = {
 </script>
 
 <script>document.querySelectorAll('a[wire\\:navigate]').forEach(a => a.removeAttribute('wire:navigate'))</script>
-<script src="{{ asset('gift-studio/satin.js') }}?v=6"></script>
-<script src="{{ asset('gift-studio/studio.js') }}?v=6"></script>
-<script src="{{ asset('gift-studio/app.js') }}?v=6"></script>
+<script src="{{ asset('gift-studio/satin.js') }}?v=7"></script>
+<script src="{{ asset('gift-studio/studio.js') }}?v=7"></script>
+<script src="{{ asset('gift-studio/app.js') }}?v=7"></script>
 </x-web.layout>

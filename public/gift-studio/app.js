@@ -216,7 +216,7 @@ document.addEventListener('click',e=>{
    state.qty[id]=newCount;syncQty(id,newCount)
    if(!totals().count)state.step=cardPage?2:0
    renderSummary();persist()
-   if(a==='add'){if(cardPage)renderBuilder();catalog();flash('#count')}
+   if(a==='add'){if(cardPage)renderBuilder();catalog();flash('#count');window.hdkChime?.()}
    if(a==='delete')toast(T('اتشال المنتج من السلة'),()=>{state.qty[id]=old;syncQty(id,old);render();})
    if(!totals().count)renderBuilder()
    break

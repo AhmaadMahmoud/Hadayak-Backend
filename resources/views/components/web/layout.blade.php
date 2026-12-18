@@ -11,6 +11,27 @@
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <script>
         if (localStorage.getItem('hdk-theme') === 'dark') document.documentElement.classList.add('dark');
+        let hdkAC;
+        window.hdkChime = function () {
+            try {
+                hdkAC = hdkAC || new (window.AudioContext || window.webkitAudioContext)();
+                if (hdkAC.state === 'suspended') hdkAC.resume();
+                const t = hdkAC.currentTime;
+                [[987.77, 0], [1318.51, 0.09]].forEach(([f, d]) => {
+                    const o = hdkAC.createOscillator(), g = hdkAC.createGain();
+                    o.type = 'sine';
+                    o.frequency.value = f;
+                    g.gain.setValueAtTime(0, t + d);
+                    g.gain.linearRampToValueAtTime(0.09, t + d + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.35);
+                    o.connect(g);
+                    g.connect(hdkAC.destination);
+                    o.start(t + d);
+                    o.stop(t + d + 0.4);
+                });
+            } catch (e) {}
+        };
+        window.addEventListener('cart-added', () => window.hdkChime());
         document.addEventListener('livewire:navigated', () => {
             document.documentElement.classList.toggle('dark', localStorage.getItem('hdk-theme') === 'dark');
         });
