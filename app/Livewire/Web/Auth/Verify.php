@@ -32,12 +32,12 @@ class Verify extends Component
     {
         $this->error = null;
 
-        $this->validate(['code' => 'required'], ['code.required' => 'اكتب الكود اللي وصلك']);
+        $this->validate(['code' => 'required'], ['code.required' => __('اكتب الكود اللي وصلك')]);
 
         $user = User::where('phone', session('web_pending_phone'))->first();
 
         if (! $user || $user->otp_code !== $this->code || $user->otp_expires_at?->isPast()) {
-            $this->error = 'الكود غير صحيح أو انتهت صلاحيته';
+            $this->error = __('الكود غير صحيح أو انتهت صلاحيته');
 
             return;
         }
@@ -63,7 +63,7 @@ class Verify extends Component
             $code = app()->isLocal() ? '1234' : (string) random_int(1000, 9999);
             $user->forceFill(['otp_code' => $code, 'otp_expires_at' => now()->addMinutes(10)])->save();
             Log::info("Hadayak OTP for {$user->phone}: {$code}");
-            $this->notice = 'اتبعت كود جديد';
+            $this->notice = __('اتبعت كود جديد');
         }
     }
 

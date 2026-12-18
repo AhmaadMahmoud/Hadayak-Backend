@@ -1,5 +1,5 @@
 <div>
-    <h1 class="sr-only">هداياك — متجر هدايا وتغليف وتوصيل لكل مصر</h1>
+    <h1 class="sr-only">{{ __('هداياك — متجر هدايا وتغليف وتوصيل لكل مصر') }}</h1>
 
     @if ($banners->isNotEmpty())
         {{-- Banners (بيتحكم فيها من الداشبورد) --}}
@@ -36,14 +36,14 @@
             </div>
 
             @if ($banners->count() > 1)
-                <div class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2" dir="ltr">
+                <div class="absolute bottom-4 end-1/2 z-10 flex -translate-x-1/2 gap-2" dir="ltr">
                     @foreach ($banners as $banner)
                         <button
                             type="button"
                             x-on:click="active = {{ $loop->index }}"
                             class="h-2 rounded-full transition-all duration-300"
                             :class="active === {{ $loop->index }} ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'"
-                            aria-label="بانر {{ $loop->iteration }}"
+                            aria-label="{{ __('بانر') }} {{ $loop->iteration }}"
                         ></button>
                     @endforeach
                 </div>
@@ -55,21 +55,21 @@
             <img src="{{ asset('images/web/gifts-bg.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 size-full object-cover opacity-15">
             <div class="relative grid grid-cols-1 items-center gap-8 px-6 py-14 sm:px-12 md:grid-cols-2 md:py-20">
                 <div>
-                    <p class="text-3xl font-extrabold leading-tight sm:text-5xl">فرحتك… هديتنا 🎁</p>
+                    <p class="text-3xl font-extrabold leading-tight sm:text-5xl">{{ __('فرحتك… هديتنا 🎁') }}</p>
                     <p class="mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
-                        اختار الهدية، اكتب كلماتك على بطاقة المعايدة، واحنا نغلفها ونوصلها لحد باب اللي بتحبهم — في أي مكان في مصر.
+                        {{ __('اختار الهدية، اكتب كلماتك على بطاقة المعايدة، واحنا نغلفها ونوصلها لحد باب اللي بتحبهم — في أي مكان في مصر.') }}
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
                         <a href="{{ route('web.products') }}" wire:navigate class="rounded-lg bg-accent px-8 py-3.5 text-base font-extrabold text-brand-dark shadow-lg transition hover:brightness-105 active:scale-[0.98]">
-                            تسوق دلوقتي
+                            {{ __('تسوق دلوقتي') }}
                         </a>
                         <a href="{{ route('web.about') }}" wire:navigate class="rounded-lg border-2 border-white/60 px-8 py-3.5 text-base font-bold text-white transition hover:bg-white/10">
-                            اعرف عننا
+                            {{ __('اعرف عننا') }}
                         </a>
                     </div>
                 </div>
                 <div class="hidden justify-center md:flex">
-                    <img src="{{ asset('images/web/hero-banner.jpg') }}" alt="هدايا هداياك" class="max-h-72 w-full rounded-2xl object-cover shadow-2xl">
+                    <img src="{{ asset('images/web/hero-banner.jpg') }}" alt="{{ __('هدايا هداياك') }}" class="max-h-72 w-full rounded-2xl object-cover shadow-2xl">
                 </div>
             </div>
         </section>
@@ -77,17 +77,17 @@
 
     {{-- Highlights strip --}}
     <section class="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-start">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">🎀</span>
-            <div><p class="text-xs font-extrabold text-ink sm:text-sm">تغليف مميز</p><p class="hidden text-xs text-mocha sm:block">هديتك تتقدم بشكل يليق بيها</p></div>
+            <div><p class="text-xs font-extrabold text-ink sm:text-sm">{{ __('تغليف مميز') }}</p><p class="hidden text-xs text-mocha sm:block">{{ __('هديتك تتقدم بشكل يليق بيها') }}</p></div>
         </div>
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-start">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">🚚</span>
-            <div><p class="text-xs font-extrabold text-ink sm:text-sm">توصيل سريع</p><p class="hidden text-xs text-mocha sm:block">لحد باب البيت في كل مصر</p></div>
+            <div><p class="text-xs font-extrabold text-ink sm:text-sm">{{ __('توصيل سريع') }}</p><p class="hidden text-xs text-mocha sm:block">{{ __('لحد باب البيت في كل مصر') }}</p></div>
         </div>
-        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-right">
+        <div class="flex flex-col items-center gap-1.5 rounded-2xl border border-sand bg-surface p-2.5 text-center sm:flex-row sm:gap-3 sm:p-4 sm:text-start">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blush text-xl sm:size-11 sm:text-2xl">💌</span>
-            <div><p class="text-xs font-extrabold text-ink sm:text-sm">بطاقة بكلماتك</p><p class="hidden text-xs text-mocha sm:block">رسالتك تتكتب وتوصل مع الهدية</p></div>
+            <div><p class="text-xs font-extrabold text-ink sm:text-sm">{{ __('بطاقة بكلماتك') }}</p><p class="hidden text-xs text-mocha sm:block">{{ __('رسالتك تتكتب وتوصل مع الهدية') }}</p></div>
         </div>
     </section>
 
@@ -95,8 +95,8 @@
     @if ($categories->isNotEmpty())
         <section class="mt-12">
             <div class="flex items-center justify-between">
-                <h2 class="text-2xl font-extrabold text-ink">الأقسام</h2>
-                <a href="{{ route('web.products') }}" wire:navigate class="text-sm font-bold text-brand hover:underline">كل المنتجات ←</a>
+                <h2 class="text-2xl font-extrabold text-ink">{{ __('الأقسام') }}</h2>
+                <a href="{{ route('web.products') }}" wire:navigate class="text-sm font-bold text-brand hover:underline">{{ __('كل المنتجات ←') }}</a>
             </div>
             <div
                 x-data="{
@@ -145,10 +145,10 @@
                 </div>
 
                 {{-- Arrows --}}
-                <button type="button" x-show="! atStart" x-transition.opacity x-on:click="scroll(-1)" class="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="السابق">
+                <button type="button" x-show="! atStart" x-transition.opacity x-on:click="scroll(-1)" class="absolute -start-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="{{ __('السابق') }}">
                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
-                <button type="button" x-show="! atEnd" x-transition.opacity x-on:click="scroll(1)" class="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="التالي">
+                <button type="button" x-show="! atEnd" x-transition.opacity x-on:click="scroll(1)" class="absolute -end-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-md transition hover:bg-blush active:scale-95 sm:flex" aria-label="{{ __('التالي') }}">
                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
             </div>
@@ -159,8 +159,8 @@
     @if ($featured->isNotEmpty())
         <section class="mt-12">
             <div class="flex items-center justify-between">
-                <h2 class="text-2xl font-extrabold text-ink">هدايا مختارة ليك</h2>
-                <a href="{{ route('web.products') }}" wire:navigate class="text-sm font-bold text-brand hover:underline">شوف الكل ←</a>
+                <h2 class="text-2xl font-extrabold text-ink">{{ __('هدايا مختارة ليك') }}</h2>
+                <a href="{{ route('web.products') }}" wire:navigate class="text-sm font-bold text-brand hover:underline">{{ __('شوف الكل ←') }}</a>
             </div>
             <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 @foreach ($featured as $product)
@@ -173,8 +173,8 @@
     {{-- Services --}}
     @if ($services->isNotEmpty())
         <section class="mt-12 rounded-3xl bg-blush p-6 sm:p-10">
-            <h2 class="text-2xl font-extrabold text-ink">خدمات خاصة على مزاجك</h2>
-            <p class="mt-1 text-sm text-mocha">تيشرت باسمه؟ مج بصورتكم؟ قولنا وإحنا ننفذ</p>
+            <h2 class="text-2xl font-extrabold text-ink">{{ __('خدمات خاصة على مزاجك') }}</h2>
+            <p class="mt-1 text-sm text-mocha">{{ __('تيشرت باسمه؟ مج بصورتكم؟ قولنا وإحنا ننفذ') }}</p>
             <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 @foreach ($services as $service)
                     @php

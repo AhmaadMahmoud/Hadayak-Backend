@@ -31,13 +31,13 @@ class Login extends Component
 
         $this->validate(
             ['login' => 'required', 'password' => 'required'],
-            ['login.required' => 'اكتب الإيميل أو رقم الموبايل', 'password.required' => 'اكتب كلمة السر'],
+            ['login.required' => __('اكتب الإيميل أو رقم الموبايل'), 'password.required' => __('اكتب كلمة السر')],
         );
 
         $key = 'web-login:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($key, 10)) {
-            $this->error = 'محاولات كتير — استنى دقيقة وجرب تاني';
+            $this->error = __('محاولات كتير — استنى دقيقة وجرب تاني');
 
             return;
         }
@@ -47,7 +47,7 @@ class Login extends Component
         $user = User::where('phone', $this->login)->orWhere('email', $this->login)->first();
 
         if (! $user || ! Hash::check($this->password, $user->password)) {
-            $this->error = 'بيانات الدخول غير صحيحة';
+            $this->error = __('بيانات الدخول غير صحيحة');
 
             return;
         }

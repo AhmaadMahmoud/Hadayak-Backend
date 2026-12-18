@@ -5,7 +5,7 @@
     x-on:click.prevent="if (opening) return; opening = true; setTimeout(() => window.location = $el.href, 520)"
     :class="{ 'cart-pop': pop, 'gift-opening': opening }"
     class="gift-cart relative flex h-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-brand transition"
-    aria-label="سلة الهدايا"
+    aria-label="{{ __('سلة الهدايا') }}"
 >
     <style>
         .gift-cart .gift-lid{transform-box:fill-box;transform-origin:center 85%;transition:transform .45s cubic-bezier(.34,1.45,.64,1)}
@@ -38,7 +38,7 @@
         </g>
     </svg>
     @if ($count > 0)
-        <span class="absolute -top-0.5 -left-0.5 flex size-5 items-center justify-center rounded-full bg-accent text-[11px] font-extrabold text-brand-dark">
+        <span class="absolute -top-0.5 -end-0.5 flex size-5 items-center justify-center rounded-full bg-accent text-[11px] font-extrabold text-brand-dark">
             {{ $count > 9 ? '9+' : $count }}
         </span>
     @endif

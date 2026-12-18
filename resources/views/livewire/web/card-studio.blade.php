@@ -45,14 +45,14 @@
                 >
                     {{-- الإطار الدهبي --}}
                     <div x-show="gold" class="pointer-events-none absolute inset-2.5 z-10 sm:inset-3 border border-[#C9A227]/50">
-                        <div class="absolute -top-px -right-px size-5 border-t-2 border-r-2 border-[#C9A227]"></div>
-                        <div class="absolute -top-px -left-px size-5 border-t-2 border-l-2 border-[#C9A227]"></div>
-                        <div class="absolute -bottom-px -right-px size-5 border-b-2 border-r-2 border-[#C9A227]"></div>
-                        <div class="absolute -bottom-px -left-px size-5 border-b-2 border-l-2 border-[#C9A227]"></div>
+                        <div class="absolute -top-px -right-px size-5 border-t-2 border-s-2 border-[#C9A227]"></div>
+                        <div class="absolute -top-px -left-px size-5 border-t-2 border-e-2 border-[#C9A227]"></div>
+                        <div class="absolute -bottom-px -right-px size-5 border-b-2 border-s-2 border-[#C9A227]"></div>
+                        <div class="absolute -bottom-px -left-px size-5 border-b-2 border-e-2 border-[#C9A227]"></div>
                     </div>
 
                     {{-- خط الطية --}}
-                    <div class="pointer-events-none absolute inset-y-4 right-1/2 z-10 w-px opacity-25" :style="`background: linear-gradient(to bottom, transparent, ${bg.dark ? '#C9A227' : '#B8860B'}, transparent)`"></div>
+                    <div class="pointer-events-none absolute inset-y-4 start-1/2 z-10 w-px opacity-25" :style="`background: linear-gradient(to bottom, transparent, ${bg.dark ? '#C9A227' : '#B8860B'}, transparent)`"></div>
 
                     {{-- محتوى الوش الحالي --}}
                     <div class="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8">
@@ -106,7 +106,7 @@
                                 type="button"
                                 data-html2canvas-ignore
                                 @click.stop="removeSticker(s.id)"
-                                class="absolute -top-2 -right-2 flex size-4 items-center justify-center rounded-lg bg-brand text-[9px] font-bold leading-none text-white opacity-0 transition hover:opacity-100 sm:opacity-60"
+                                class="absolute -top-2 -start-2 flex size-4 items-center justify-center rounded-lg bg-brand text-[9px] font-bold leading-none text-white opacity-0 transition hover:opacity-100 sm:opacity-60"
                                 aria-label="حذف"
                             >×</button>
                         </span>
@@ -196,7 +196,7 @@
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-extrabold text-ink">٣· ارسم بإيدك ✏️</h2>
                     <button type="button" role="switch" @click="drawMode = ! drawMode" class="relative h-6 w-11 rounded-full transition-colors" :class="drawMode ? 'bg-brand' : 'bg-sand'">
-                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="drawMode ? 'right-0.5' : 'right-[22px]'"></span>
+                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="drawMode ? 'start-0.5' : 'start-[22px]'"></span>
                     </button>
                 </div>
 
@@ -232,7 +232,7 @@
                 <label class="mt-3 flex cursor-pointer items-center justify-between rounded-2xl bg-cream p-3.5">
                     <span class="flex items-center gap-2 text-sm font-extrabold text-ink"><span class="text-lg">✨</span> إطار دهبي فاخر</span>
                     <button type="button" role="switch" @click="gold = ! gold" class="relative h-6 w-11 rounded-full transition-colors" :class="gold ? 'bg-brand' : 'bg-sand'">
-                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="gold ? 'right-0.5' : 'right-[22px]'"></span>
+                        <span class="absolute top-0.5 size-5 rounded-full bg-surface shadow transition-all" :class="gold ? 'start-0.5' : 'start-[22px]'"></span>
                     </button>
                 </label>
 

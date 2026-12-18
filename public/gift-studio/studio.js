@@ -1,11 +1,12 @@
 // 1500 x 820 print surface. All coordinates and transformations belong to the card, not the viewport.
+const T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
 const Cards=(()=>{
- const W=1500,H=820,faces=['الغلاف','من جوّه'],colors=['#fffaf0','#fbe1e4','#eddbc1','#541429','#132a47','#124937'],names=['كريمي','وردي حالم','رملي دافي','عنابي ملكي','كحلي ليلي','زمردي']
+ const W=1500,H=820,faces=[T('الغلاف'),T('من جوّه')],colors=['#fffaf0','#fbe1e4','#eddbc1','#541429','#132a47','#124937'],names=[T('كريمي'),T('وردي حالم'),T('رملي دافي'),T('عنابي ملكي'),T('كحلي ليلي'),T('زمردي')]
  const inks=['#a01838','#b27c22','#36262a','#fff6dc'],fonts=['Cairo','Naskh','Kufi','Ruqaa'],stickers=['🎁','❤️','🌹','✨','🎉','🎂','💍','🦋','🌙','⭐','🎈','💐']
  const session='hd-card-live3',draft='hd-card-draft3'
  const sheet=(blank=false)=>({paper:0,frame:true,faces:[0,1].map(i=>({items:[
- {kind:'text',id:'title',x:750,y:344,a:0,size:116,font:3,color:inks[0],text:blank?'':i?'من القلب':'كل سنة وإنت طيب'},
- {kind:'text',id:'body',x:750,y:505,a:0,size:49,font:1,color:inks[2],text:blank||i?'':'أتمنّى لك سنة مليانة فرح وحاجات حلوة'}],lines:[]}))})
+ {kind:'text',id:'title',x:750,y:344,a:0,size:116,font:3,color:inks[0],text:blank?'':i?T('من القلب'):T('كل سنة وإنت طيب')},
+ {kind:'text',id:'body',x:750,y:505,a:0,size:49,font:1,color:inks[2],text:blank||i?'':T('أتمنّى لك سنة مليانة فرح وحاجات حلوة')}],lines:[]}))})
  let art,side=0,tab='text',selected=null,field='title',tool=0,weight=1,pen=inks[0],drawing=true,live=null,busy=null,timer,request,base,baseKey,hasDraft=false
  const images=new Map(),undo=[[],[]],face=()=>art.faces[side],item=id=>face().items.find(o=>o.id===id),active=()=>item(selected),textObj=()=>item(field)
  const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),rad=n=>n*Math.PI/180
@@ -21,13 +22,13 @@ const Cards=(()=>{
   document.addEventListener('change',upload)
   document.addEventListener('focusin',e=>{if(e.target.dataset.text)choose(e.target.dataset.text)})
   document.addEventListener('keydown',keys)
-  Promise.all(fonts.flatMap(f=>[400,700].map(w=>document.fonts.load(w+' 48px '+f,'هدية')))).then(mount).catch(mount)
+  Promise.all(fonts.flatMap(f=>[400,700].map(w=>document.fonts.load(w+' 48px '+f,T('هدية'))))).then(mount).catch(mount)
  }
  function store(save=false){
   clearTimeout(timer)
   const val=JSON.stringify({...art,env:state.env,card:state.card})
-  try{sessionStorage.setItem(session,val)}catch{toast('مساحة المتصفح مش كفاية لحفظ التصميم')}
-  if(save)try{localStorage.setItem(draft,val);hasDraft=true;toast('اتحفظ الوشّين والظرف على الجهاز ده')}catch{toast('المساحة مش كفاية لحفظ المسودة')}
+  try{sessionStorage.setItem(session,val)}catch{toast(T('مساحة المتصفح مش كفاية لحفظ التصميم'))}
+  if(save)try{localStorage.setItem(draft,val);hasDraft=true;toast(T('اتحفظ الوشّين والظرف على الجهاز ده'))}catch{toast(T('المساحة مش كفاية لحفظ المسودة'))}
  }
  const later=()=>{clearTimeout(timer);timer=setTimeout(()=>store(),250)}
  function picture(src){
@@ -139,19 +140,19 @@ const Cards=(()=>{
  const svg=k=>({rotate:'<path d="M4 12a8 8 0 1 0 3-6M4 3v6h6"/>',size:'<path d="M14 4h6v6M4 14v6h6M20 4 4 20"/>',type:'<path d="M4 7V4h16v3M12 4v16M8 20h8"/>',draw:'<path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15Z"/>',art:'<path d="M21.5 12A9.5 9.5 0 1 0 12 21.5L21.5 12zm0 0H16a4 4 0 0 0-4 4v5.5M7 9h.1m6 0h.1M7 13q1 1.5 3 1.5"/>',move:'<path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m4 6 3 3 3-3m4-12 3 3-3 3"/>',book:'<path d="M12 6C9 3 6 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 2v14"/>',draft:'<path d="M6 3h12v18l-6-4-6 4z"/>'})[k]
  const sym=k=>svg(k)?`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${svg(k)}</svg>`:icon(k)
  const btn=(a,label,v='',on,cl='',name='')=>`<button type="button" data-do="${a}" data-v="${v}" class="${cl}" ${on===undefined?'':`aria-pressed="${on}"`} ${name?`title="${name}" aria-label="${name}"`:''}>${label}</button>`
- const surface=i=>`<canvas role="img" aria-label="كارت الهدية، ${faces[i]}" data-face="${i}" width="1500" height="820"></canvas>`
+ const surface=i=>`<canvas role="img" aria-label="${T('كارت الهدية،')} ${faces[i]}" data-face="${i}" width="1500" height="820"></canvas>`
  const skip=()=>state.card==='none'
  function enable(){if(skip())state.card=state.lastCard||'free';later()}
  function render(){
   let design=state.step===2
-  const controls=`<div class="bounds" hidden><button class="handle turn" data-handle="turn" aria-label="تدوير العنصر">${sym('rotate')}</button><button class="handle resize" data-handle="size" aria-label="تكبير وتصغير العنصر">${sym('size')}</button></div>`
-  $('#center').innerHTML=`<div class="studio-top">${design?`<div class="sides">${faces.map((s,i)=>btn('side',sym(i?'book':'mail')+s,i,side===i)).join('')}</div>`:'<h2>الكارت مع الظرف</h2>'}${btn('skip','بدون كارت','',skip(),'opt-out')}</div>
-  <div class="desk ${design?'editing':'packing'}">${skip()?`<div class="skip">${sym('mail')}<b>هدية من غير كارت</b>${btn('skip','إضافة كارت','',undefined,'light-btn')}</div>`:`
-   <img class="sleeve" src="/gift-studio/assets/env${state.env}.webp" draggable="false" alt="ظرف ${env[state.env]}">
-   <div class="board" ${design?'tabindex="0" aria-label="مساحة تعديل الكارت"':''}>${surface(design?side:0)}${design?controls:''}</div>
-   ${btn('inspect',sym('expand'),design?side:0,undefined,'round expand','تكبير الكارت')}`}</div>`
-  $('#options').innerHTML=skip()?'':design?`<div id="hint"></div><div class="choice-head"><h2>لون خلفية الكارت</h2>${btn('frame','<i></i>إطار ذهبي','',art.frame,'switcher')}</div>
-   <div class="tones">${names.map((s,i)=>btn('paper',`<span style="background:${colors[i]}">${i===art.paper?sym('check'):''}</span><b>${s}</b>`,i,art.paper===i,'',s)).join('')}</div>`:choiceHead('اختار لون الظرف')+samples('env',pair(env),state.env,'envs')
+  const controls=`<div class="bounds" hidden><button class="handle turn" data-handle="turn" aria-label="${T('تدوير العنصر')}">${sym('rotate')}</button><button class="handle resize" data-handle="size" aria-label="${T('تكبير وتصغير العنصر')}">${sym('size')}</button></div>`
+  $('#center').innerHTML=`<div class="studio-top">${design?`<div class="sides">${faces.map((s,i)=>btn('side',sym(i?'book':'mail')+s,i,side===i)).join('')}</div>`:T('<h2>الكارت مع الظرف</h2>')}${btn('skip',T('بدون كارت'),'',skip(),'opt-out')}</div>
+  <div class="desk ${design?'editing':'packing'}">${skip()?`<div class="skip">${sym('mail')}<b>هدية من غير كارت</b>${btn('skip',T('إضافة كارت'),'',undefined,'light-btn')}</div>`:`
+   <img class="sleeve" src="/gift-studio/assets/env${state.env}.webp" draggable="false" alt="${T('ظرف')} ${env[state.env]}">
+   <div class="board" ${design?T('tabindex="0" aria-label="مساحة تعديل الكارت"'):''}>${surface(design?side:0)}${design?controls:''}</div>
+   ${btn('inspect',sym('expand'),design?side:0,undefined,'round expand',T('تكبير الكارت'))}`}</div>`
+  $('#options').innerHTML=skip()?'':design?`<div id="hint"></div><div class="choice-head"><h2>لون خلفية الكارت</h2>${btn('frame',T('<i></i>إطار ذهبي'),'',art.frame,'switcher')}</div>
+   <div class="tones">${names.map((s,i)=>btn('paper',`<span style="background:${colors[i]}">${i===art.paper?sym('check'):''}</span><b>${s}</b>`,i,art.paper===i,'',s)).join('')}</div>`:choiceHead(T('اختار لون الظرف'))+samples('env',pair(env),state.env,'envs')
   const board=$('.board')
   if(design&&board){
    board.onpointerdown=press;board.onpointermove=move;board.onpointerup=board.onpointercancel=board.onlostpointercapture=release
@@ -164,50 +165,50 @@ const Cards=(()=>{
  const range=(s,k,v,min,max)=>`<label class="slider"><span>${s}</span><input type="range" dir="ltr" min="${min}" max="${max}" value="${v}" data-range="${k}" aria-label="${s}"><output dir="ltr" data-out="${k}">${v}${k==='a'?'°':''}</output></label>`
  function transforms(o){
   const t=o.kind==='text'
-  return range(t?'حجم الخط':'حجم العنصر','size',o.size,t?18:42,t?205:675)+range('الميل','a',o.a,-180,180)
+  return range(t?T('حجم الخط'):T('حجم العنصر'),'size',o.size,t?18:42,t?205:675)+range(T('الميل'),'a',o.a,-180,180)
  }
  function palette(val,a){
-  return `<div class="palette">${inks.map((c,i)=>btn(a,`<i style="background:${c}"></i>`,c,c===val,'ink',['نبيتي','ذهبي','بني داكن','عاجي'][i])).join('')}
-  <label class="custom" title="لون مخصص"><input type="color" aria-label="لون مخصص" data-color="${a}" value="${val}"><span style="background:${inks.includes(val)?'':val}"></span></label></div>`
+  return `<div class="palette">${inks.map((c,i)=>btn(a,`<i style="background:${c}"></i>`,c,c===val,'ink',[T('نبيتي'),T('ذهبي'),T('بني داكن'),T('عاجي')][i])).join('')}
+  <label class="custom" title="${T('لون مخصص')}"><input type="color" aria-label="${T('لون مخصص')}" data-color="${a}" value="${val}"><span style="background:${inks.includes(val)?'':val}"></span></label></div>`
  }
  function format(){
   const o=textObj()
-  return `<div class="line"><b>تنسيق ${field==='title'?'العنوان':'الرسالة'}</b>${palette(o.color,'ink')}</div><div class="font-picks">${fonts.map((f,i)=>btn('font',`<span style="font-family:${f}">${['هداياك','نسخ فاخر','كوفي','رقعة'][i]}</span>`,i,o.font===i)).join('')}</div>${transforms(o)}`
+  return `<div class="line"><b>تنسيق ${field==='title'?T('العنوان'):T('الرسالة')}</b>${palette(o.color,'ink')}</div><div class="font-picks">${fonts.map((f,i)=>btn('font',`<span style="font-family:${f}">${[T('هداياك'),T('نسخ فاخر'),T('كوفي'),T('رقعة')][i]}</span>`,i,o.font===i)).join('')}</div>${transforms(o)}`
  }
  function fields(){
   return ['title','body'].map((id,i)=>{
    const value=item(id).text
-   return `<div class="field ${field===id?'focused':''}" data-field="${id}"><div class="line"><label for="edit-${id}">${i?'الرسالة':'العنوان'}</label><small dir="ltr" id="n-${id}">${value.length} / ${i?160:40}</small></div>${i?`<textarea rows="2" dir="auto" data-text="body" maxlength="160" id="edit-body" placeholder="اكتب رسالتك هنا…">${escapeText(value)}</textarea>`:`<input dir="auto" data-text="title" maxlength="40" id="edit-title" value="${escapeText(value)}" placeholder="اكتب عنوان الكارت">`}</div>`
+   return `<div class="field ${field===id?'focused':''}" data-field="${id}"><div class="line"><label for="edit-${id}">${i?T('الرسالة'):T('العنوان')}</label><small dir="ltr" id="n-${id}">${value.length} / ${i?160:40}</small></div>${i?`<textarea rows="2" dir="auto" data-text="body" maxlength="160" id="edit-body" placeholder="اكتب رسالتك هنا…">${escapeText(value)}</textarea>`:`<input dir="auto" data-text="title" maxlength="40" id="edit-title" value="${escapeText(value)}" placeholder="اكتب عنوان الكارت">`}</div>`
   }).join('')+'<div id="format">'+format()+'</div>'
  }
  function additions(){
   const o=active()
-  return `<div class="line"><b>استيكرات</b><small dir="ltr">${face().items.filter(o=>o.kind==='emoji').length} / 8</small></div>
+  return `<div class="line"><b>${T('استيكرات')}</b><small dir="ltr">${face().items.filter(o=>o.kind==='emoji').length} / 8</small></div>
   <div class="stickers">${stickers.map((s,i)=>btn('emoji',s,i)).join('')}</div>
-  <label class="upload">${sym('save')}${item('photo')?'تغيير الصورة':'إضافة صورة من جهازك'}<input type="file" accept="image/*" id="photo"></label>
-  ${o&&o.kind!=='text'?`<div class="line"><b>${o.kind==='emoji'?'الاستيكر المحدد':'الصورة المحددة'}</b>${btn('remove',sym('trash')+'حذف العنصر')}</div>${transforms(o)}`:'<p class="help">اختار صورة أو استيكر وحرّكه على الكارت. استخدم المقابض لتغيير حجمه وميله.</p>'}
-  <div class="choices">${btn('kind','كارت عادي <small>مجاني</small>','free',state.card==='free')+btn('kind','كارت مزخرف <small>+50 ج.م</small>','paid',state.card==='paid')}</div>`
+  <label class="upload">${sym('save')}${item('photo')?T('تغيير الصورة'):T('إضافة صورة من جهازك')}<input type="file" accept="image/*" id="photo"></label>
+  ${o&&o.kind!=='text'?`<div class="line"><b>${o.kind==='emoji'?T('الاستيكر المحدد'):T('الصورة المحددة')}</b>${btn('remove',sym('trash')+T('حذف العنصر'))}</div>${transforms(o)}`:T('<p class="help">اختار صورة أو استيكر وحرّكه على الكارت. استخدم المقابض لتغيير حجمه وميله.</p>')}
+  <div class="choices">${btn('kind',T('كارت عادي <small>مجاني</small>'),'free',state.card==='free')+btn('kind',T('كارت مزخرف <small>+50 ج.م</small>'),'paid',state.card==='paid')}</div>`
  }
  function pens(){
-  return `<div class="line"><b>ارسم بإيدك</b>${btn('drawing','<i></i>'+(drawing?'مفعّل':'متوقف'),'',drawing,'switcher')}</div>
-  <div class="choices">${['قلم','فرشاة','ممحاة'].map((s,i)=>btn('tool',s,i,tool===i)).join('')}</div>
-  <div class="line"><b>لون الرسم</b>${palette(pen,'pen')}</div>
-  <div class="line"><b>السُمك</b><div class="weights">${[4,7,11,17].map((w,i)=>btn('weight',`<i style="width:${w}px;height:${w}px"></i>`,i,i===weight,'','سُمك '+(i+1))).join('')}</div></div>
-  <div class="choices">${btn('undo',sym('rotate')+'تراجع')+btn('clear',sym('trash')+'مسح الرسم')}</div>
-  <p class="help">ارسم بإصبعك أو بالماوس. الممحاة بتشيل الرسم بس وبتسيب النص والصور مكانهم.</p>`
+  return `<div class="line"><b>ارسم بإيدك</b>${btn('drawing','<i></i>'+(drawing?T('مفعّل'):T('متوقف')),'',drawing,'switcher')}</div>
+  <div class="choices">${[T('قلم'),T('فرشاة'),T('ممحاة')].map((s,i)=>btn('tool',s,i,tool===i)).join('')}</div>
+  <div class="line"><b>${T('لون الرسم')}</b>${palette(pen,'pen')}</div>
+  <div class="line"><b>السُمك</b><div class="weights">${[4,7,11,17].map((w,i)=>btn('weight',`<i style="width:${w}px;height:${w}px"></i>`,i,i===weight,'',T('سُمك ')+(i+1))).join('')}</div></div>
+  <div class="choices">${btn('undo',sym('rotate')+T('تراجع'))+btn('clear',sym('trash')+T('مسح الرسم'))}</div>
+  <p class="help">${T('ارسم بإصبعك أو بالماوس. الممحاة بتشيل الرسم بس وبتسيب النص والصور مكانهم.')}</p>`
  }
  function editor(t=totals()){
-  const next=`<button class="primary" data-action="next">${sym(skip()?'gift':'mail')}${skip()?'مراجعة الطلب':'اختيار شكل الظرف'}</button>`
-  $('#summary').innerHTML=(skip()?'<div class="sec-head"><h2>ملخص الطلب</h2></div>'+bill(t,true):`
-   <div class="edit-tabs">${['text','draw','art'].map((k,i)=>btn('tab',sym(i?k:'type')+['النص','الرسم','إضافات'][i],k,tab===k)).join('')}</div>
+  const next=`<button class="primary" data-action="next">${sym(skip()?'gift':'mail')}${skip()?T('مراجعة الطلب'):T('اختيار شكل الظرف')}</button>`
+  $('#summary').innerHTML=(skip()?T('<div class="sec-head"><h2>ملخص الطلب</h2></div>')+bill(t,true):`
+   <div class="edit-tabs">${['text','draw','art'].map((k,i)=>btn('tab',sym(i?k:'type')+[T('النص'),T('الرسم'),T('إضافات')][i],k,tab===k)).join('')}</div>
    ${tab==='text'?fields():tab==='draw'?pens():additions()}
-   <div class="draft-tools">${btn('draft',sym('draft')+'حفظ مسودة')}${hasDraft?btn('restore',sym('rotate')+'استرجاع'):''}${btn('reset',sym('trash')+'مسح الكل')}</div>`)+next
-  $('#mobileBar').innerHTML=`<button class="mini-total" data-action="cart">${t.shipping||t.sub>=3000?'الإجمالي':'قبل الشحن'}${price(t.total)}</button>${next}`
+   <div class="draft-tools">${btn('draft',sym('draft')+T('حفظ مسودة'))}${hasDraft?btn('restore',sym('rotate')+T('استرجاع')):''}${btn('reset',sym('trash')+T('مسح الكل'))}</div>`)+next
+  $('#mobileBar').innerHTML=`<button class="mini-total" data-action="cart">${t.shipping||t.sub>=3000?T('الإجمالي'):T('قبل الشحن')}${price(t.total)}</button>${next}`
  }
  function reviewFaces(){return skip()?'':`<div class="both">${faces.map((s,i)=>btn('inspect',surface(i)+`<span>${s} ${sym('expand')}</span>`,i)).join('')}</div>`}
  let download
  async function inspect(i,back){
-  showModal('enlarged','معاينة الكارت',`<div class="large-card">${surface(i)}</div><div class="view-bar">${faces.map((n,j)=>btn('view',n,j,j===i)).join('')}<a id="downloadCard" download="Hdayak-${i?'Inside':'Cover'}.png">${sym('save')} تنزيل</a></div>${back?'<button class="light-btn" data-action="backReview">رجوع لمراجعة الطلب</button>':''}`)
+  showModal('enlarged',T('معاينة الكارت'),`<div class="large-card">${surface(i)}</div><div class="view-bar">${faces.map((n,j)=>btn('view',n,j,j===i)).join('')}<a id="downloadCard" download="Hdayak-${i?'Inside':'Cover'}.png">${sym('save')} تنزيل</a></div>${back?T('<button class="light-btn" data-action="backReview">رجوع لمراجعة الطلب</button>'):''}`)
   modal.dataset.back=back?'yes':''
   const link=$('#downloadCard')
   await Promise.all([document.fonts.ready,...art.faces[i].items.filter(o=>o.src).map(o=>picture(o.src).decode().catch(()=>{}))])
@@ -223,7 +224,7 @@ const Cards=(()=>{
   const o=active(),p=tab==='draw'&&drawing
   b.hidden=!o||p||o.kind==='text'&&!o.text.trim()
   $('.board').classList.toggle('pen',p)
-  $('#hint').innerHTML=p?sym('draw')+'ارسم على الكارت بإصبعك أو بالماوس':sym('move')+(b.hidden?'اسحب أي نص أو استيكر عشان تغيّر مكانه':'اسحب العنصر لتحريكه، واستخدم المقابض لتغيير الحجم والميل')
+  $('#hint').innerHTML=p?sym('draw')+T('ارسم على الكارت بإصبعك أو بالماوس'):sym('move')+(b.hidden?T('اسحب أي نص أو استيكر عشان تغيّر مكانه'):T('اسحب العنصر لتحريكه، واستخدم المقابض لتغيير الحجم والميل'))
   if(b.hidden)return
   const {w,h,scale}=metrics(o)
   Object.assign(b.style,{width:w*scale/W*100+'%',height:h*scale/H*100+'%',left:o.x/W*100+'%',top:o.y/H*100+'%',transform:`translate(-50%,-50%) rotate(${o.a}deg)`})
@@ -327,7 +328,7 @@ const Cards=(()=>{
    else target.items.unshift({id:'photo',kind:'image',x:353,y:378,size:Math.min(365,Math.round(550/ratio)),ratio,src,a:0})
    if(target===face()&&state.step===2){choose('photo');mount()}
    later()
-  }catch{toast('جرّب صورة بصيغة JPG أو PNG')}
+  }catch{toast(T('جرّب صورة بصيغة JPG أو PNG'))}
  }
  function act(e){
   const el=e.target.closest('[data-do]');if(!el)return
@@ -336,12 +337,12 @@ const Cards=(()=>{
   if(a==='draft'){store(true);editor();return}
   if(a==='restore'||a==='reset'){
    const back=a==='restore'
-   showModal('confirm',back?'استرجاع المسودة؟':'مسح تصميم الوشّين؟',`<p>${back?'هترجع النسخة المحفوظة مكان التعديلات الحالية.':'هنشيل النصوص والصور والرسم من الوشّين. مسودتك المحفوظة هتفضل موجودة.'}</p><div class="export-actions">${btn('yes',back?'استرجاع':'مسح الكل',a,undefined,'primary')}<button class="light-btn" data-action="close">إلغاء</button></div>`)
+   showModal('confirm',back?T('استرجاع المسودة؟'):T('مسح تصميم الوشّين؟'),`<p>${back?T('هترجع النسخة المحفوظة مكان التعديلات الحالية.'):T('هنشيل النصوص والصور والرسم من الوشّين. مسودتك المحفوظة هتفضل موجودة.')}</p><div class="export-actions">${btn('yes',back?T('استرجاع'):T('مسح الكل'),a,undefined,'primary')}<button class="light-btn" data-action="close">إلغاء</button></div>`)
    return
   }
   if(a==='yes'){
    let d=v==='restore'?read('localStorage',draft):null;modal.close()
-   if(v==='restore'&&!d){toast('المسودة مش موجودة على الجهاز');return}
+   if(v==='restore'&&!d){toast(T('المسودة مش موجودة على الجهاز'));return}
    art=d||sheet(true);state.card=d?.card||'free';state.env=d?.env??state.env
    selected=null;tab='text';side=0;field='title';pen=inks[0];images.clear();undo[0]=[];undo[1]=[]
   }else if(a==='skip'){
@@ -361,7 +362,7 @@ const Cards=(()=>{
   else if(a==='remove'){remove();return}
   else if(a==='emoji'){
    const count=face().items.filter(o=>o.kind==='emoji').length
-   if(count>=8){toast('ممكن تضيف لحد ٨ استيكرات لكل وش');return}
+   if(count>=8){toast(T('ممكن تضيف لحد ٨ استيكرات لكل وش'));return}
    const [x,y]=[[300,224],[1200,560],[1210,215],[290,595],[545,180],[957,637],[526,632],[956,180]][count]
    const id='s'+Date.now();face().items.push({kind:'emoji',id,x,y,size:135,a:0,char:stickers[n]});choose(id);mount();later();return
   }else{

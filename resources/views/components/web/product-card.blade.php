@@ -17,7 +17,7 @@
         @endif
 
         @unless ($inStock)
-            <span class="absolute inset-x-0 top-0 bg-brand/90 py-1.5 text-center text-xs font-bold text-white">نفدت الكمية</span>
+            <span class="absolute inset-x-0 top-0 bg-brand/90 py-1.5 text-center text-xs font-bold text-white">{{ __('نفدت الكمية') }}</span>
         @endunless
     </a>
 
@@ -26,7 +26,7 @@
             {{ $product->name }}
         </a>
         <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-base font-extrabold text-brand sm:text-lg">{{ number_format($product->price) }} <span class="text-xs font-bold text-mocha">ج.م</span></span>
+            <span class="text-base font-extrabold text-brand sm:text-lg">{{ number_format($product->price) }} <span class="text-xs font-bold text-mocha">{{ __('ج.م') }}</span></span>
 
             @if ($cartQty > 0)
                 {{-- عداد الكمية بعد الإضافة --}}
@@ -34,7 +34,7 @@
                     wire:key="stepper-{{ $product->id }}"
                     class="stepper-in flex h-10 w-full items-center justify-between rounded-full lg:h-9 lg:w-auto lg:justify-start bg-brand p-0.5 text-white shadow-md shadow-brand/25"
                     role="group"
-                    aria-label="كمية {{ $product->name }} في السلة"
+                    aria-label="{{ __('كمية :name في السلة', ['name' => $product->name]) }}"
                 >
                     <button
                         type="button"
@@ -43,8 +43,8 @@
                         wire:target="cartIncrement({{ $product->id }}), cartDecrement({{ $product->id }})"
                         @disabled($atMax)
                         class="flex size-9 shrink-0 touch-manipulation items-center justify-center rounded-full transition hover:bg-white/20 lg:size-8 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-                        aria-label="زيادة"
-                        @if ($atMax) title="دي آخر كمية متاحة" @endif
+                        aria-label="{{ __('زيادة') }}"
+                        @if ($atMax) title="{{ __('دي آخر كمية متاحة') }}" @endif
                     >
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                     </button>
@@ -63,7 +63,7 @@
                         wire:loading.attr="disabled"
                         wire:target="cartIncrement({{ $product->id }}), cartDecrement({{ $product->id }})"
                         class="flex size-9 shrink-0 touch-manipulation items-center justify-center rounded-full transition hover:bg-white/20 lg:size-8 active:scale-90"
-                        aria-label="{{ $cartQty === 1 ? 'شيل من السلة' : 'تقليل' }}"
+                        aria-label="{{ $cartQty === 1 ? __('شيل من السلة') : __('تقليل') }}"
                     >
                         @if ($cartQty === 1)
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>
@@ -81,7 +81,7 @@
                     wire:target="addToCart({{ $product->id }})"
                     @disabled(! $inStock)
                     class="flex size-9 shrink-0 touch-manipulation items-center justify-center rounded-full bg-blush text-brand transition hover:bg-brand hover:text-white active:scale-95 disabled:opacity-40 disabled:hover:bg-blush disabled:hover:text-brand"
-                    aria-label="أضف {{ $product->name }} للسلة"
+                    aria-label="{{ __('أضف :name للسلة', ['name' => $product->name]) }}"
                 >
                     <svg wire:loading.remove wire:target="addToCart({{ $product->id }})" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                     <svg wire:loading wire:target="addToCart({{ $product->id }})" class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>

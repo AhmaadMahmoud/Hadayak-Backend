@@ -1,19 +1,19 @@
-<x-web.layout title="الكارت والظرف" description="صمّم غلاف كارت الهدية والوش الداخلي، واختار لون الظرف اللي يناسب هديتك.">
+<x-web.layout title="{{ __('الكارت والظرف') }}" description="صمّم غلاف كارت الهدية والوش الداخلي، واختار لون الظرف اللي يناسب هديتك.">
     <link rel="stylesheet" href="{{ asset('gift-studio/style.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('gift-studio/studio.css') }}?v=5">
     <b id="count" hidden></b>
 <div class="gift-studio-page card-page">
  <div class="page-title">
-  <h1>الكارت والظرف</h1>
-  <button class="clear more" data-action="step" data-step="1"><i data-icon="box"></i>رجوع للتغليف</button>
+  <h1>{{ __('الكارت والظرف') }}</h1>
+  <button class="clear more" data-action="step" data-step="1"><i data-icon="box"></i>{{ __('رجوع للتغليف') }}</button>
  </div>
  <div id="layout" class="layout">
-  <section class="builder panel" id="builder" aria-label="تصميم الكارت واختيار الظرف">
-   <div class="tabs" role="group" aria-label="مراحل التخصيص"></div>
+  <section class="builder panel" id="builder" aria-label="{{ __('تصميم الكارت واختيار الظرف') }}">
+   <div class="tabs" role="group" aria-label="{{ __('مراحل التخصيص') }}"></div>
    <div id="center"></div>
    <div id="options"></div>
   </section>
-  <aside id="summary" class="summary panel" aria-label="ملخص الطلب"></aside>
+  <aside id="summary" class="summary panel" aria-label="{{ __('ملخص الطلب') }}"></aside>
  </div>
  <div id="empty" hidden></div>
 <div id="mobileBar"></div>
@@ -24,6 +24,7 @@
 <script>
 window.HDK = {
   csrf: @json(csrf_token()),
+  i18n: @json(app()->getLocale() === 'en' ? trans()->getLoader()->load('en', '*', '*') : null),
   cartUrl: @json(route('web.cart')),
   cardUrl: @json(route('web.cart.card')),
   qtyUrl: @json(route('web.cart.qty')),

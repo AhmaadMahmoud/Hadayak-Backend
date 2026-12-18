@@ -29,12 +29,12 @@ class PlaceOrder
         $address = $user->addresses()->whereKey($data['address_id'])->first();
 
         if (! $address) {
-            throw ValidationException::withMessages(['address_id' => 'العنوان غير صحيح']);
+            throw ValidationException::withMessages(['address_id' => __('العنوان غير صحيح')]);
         }
 
         // الدفع عند الاستلام حسب الإعدادات
         if ($data['payment_method'] === 'cod' && ! (bool) (int) Setting::get('cod_enabled', 0)) {
-            throw ValidationException::withMessages(['payment_method' => 'الدفع عند الاستلام غير متاح لهذا الطلب']);
+            throw ValidationException::withMessages(['payment_method' => __('الدفع عند الاستلام غير متاح لهذا الطلب')]);
         }
 
         $order = DB::transaction(function () use ($data, $user, $address) {

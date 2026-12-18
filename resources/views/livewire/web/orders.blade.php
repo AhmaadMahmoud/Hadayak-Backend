@@ -1,12 +1,12 @@
 <div class="mx-auto max-w-3xl">
-    <h1 class="text-3xl font-extrabold text-ink">طلباتي</h1>
+    <h1 class="text-3xl font-extrabold text-ink">{{ __('طلباتي') }}</h1>
 
     @if (session('order_placed'))
         <div class="mt-5 flex items-center gap-3 rounded-2xl border border-[#2E7D32]/20 bg-[#E8F5E9] p-4">
             <span class="text-2xl">🎉</span>
             <div>
-                <p class="text-sm font-extrabold text-[#2E7D32]">طلبك وصلنا!</p>
-                <p class="text-xs text-[#2E7D32]/80">رقم الطلب: {{ session('order_placed') }}</p>
+                <p class="text-sm font-extrabold text-[#2E7D32]">{{ __('طلبك وصلنا!') }}</p>
+                <p class="text-xs text-[#2E7D32]/80">{{ __('رقم الطلب:') }} {{ session('order_placed') }}</p>
             </div>
         </div>
     @endif
@@ -14,9 +14,9 @@
     @if ($orders->isEmpty())
         <div class="mt-16 flex flex-col items-center text-center">
             <span class="flex size-24 items-center justify-center rounded-full bg-blush text-5xl">📦</span>
-            <p class="mt-5 text-xl font-extrabold text-ink">لسه معملتش أي طلب</p>
+            <p class="mt-5 text-xl font-extrabold text-ink">{{ __('لسه معملتش أي طلب') }}</p>
             <a href="{{ route('web.products') }}" wire:navigate class="mt-6 rounded-lg bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
-                ابدأ التسوق
+                {{ __('ابدأ التسوق') }}
             </a>
         </div>
     @else
@@ -38,11 +38,11 @@
                                 'bg-[#E8F5E9] text-[#2E7D32]' => $order->status === 'delivered',
                                 'bg-sand text-mocha/60' => $order->status === 'cancelled',
                             ])
-                        >{{ \App\Models\Order::STATUSES[$order->status] ?? $order->status }}</span>
+                        >{{ __(\App\Models\Order::STATUSES[$order->status] ?? $order->status) }}</span>
                     </div>
                     <div class="mt-3 flex items-center justify-between text-sm text-mocha">
-                        <span>{{ $order->items->sum('qty') }} منتج · {{ $order->created_at->translatedFormat('d M Y') }}</span>
-                        <span class="font-extrabold text-brand">{{ number_format($order->total) }} ج.م</span>
+                        <span>{{ $order->items->sum('qty') }} {{ __('منتج') }} · {{ $order->created_at->translatedFormat('d M Y') }}</span>
+                        <span class="font-extrabold text-brand">{{ number_format($order->total) }} {{ __('ج.م') }}</span>
                     </div>
                 </a>
             @endforeach

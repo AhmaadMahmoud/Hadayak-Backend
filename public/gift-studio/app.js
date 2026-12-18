@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s)
 const HDK=window.HDK
+const T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
 const paths={
  user:'<circle cx="12" cy="7.5" r="4.2"/><path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/>',
  bag:'<path d="M5 7h14a1 1 0 0 1 1 .9l1 11.5a2 2 0 0 1-2 2.1H5a2 2 0 0 1-2-2.1L4 8a1 1 0 0 1 1-1Z"/><path d="M8.5 9V6a3.5 3.5 0 1 1 7 0v3"/>',
@@ -23,14 +24,14 @@ const paths={
 }
 const icon=id=>'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">'+paths[id]+'</svg>'
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
-const paper=[[9,'غصن ذهبي'],[0,'كريز'],[4,'ديزي'],[2,'فراشات'],[3,'فضاء'],[5,'ورد ملوّن'],[18,'زهور'],[6,'جرائد'],[1,'كرافت']].filter(([id])=>id in HDK.papers)
-const ribbon=['نبيتي','أزرق ملكي','لافندر','سماوي','رمادي','أخضر نعناعي'].map((n,i)=>i in HDK.ribbons?n:null)
-const env=['كريمي','ذهبي','برتقالي','أسود','أحمر'].map((n,i)=>i in HDK.envs?n:null)
+const paper=[[9,T('غصن ذهبي')],[0,T('كريز')],[4,T('ديزي')],[2,T('فراشات')],[3,T('فضاء')],[5,T('ورد ملوّن')],[18,T('زهور')],[6,T('جرائد')],[1,T('كرافت')]].filter(([id])=>id in HDK.papers)
+const ribbon=[T('نبيتي'),T('أزرق ملكي'),T('لافندر'),T('سماوي'),T('رمادي'),T('أخضر نعناعي')].map((n,i)=>i in HDK.ribbons?n:null)
+const env=[T('كريمي'),T('ذهبي'),T('برتقالي'),T('أسود'),T('أحمر')].map((n,i)=>i in HDK.envs?n:null)
 const products=HDK.items.map(p=>({id:p.id,name:p.name,desc:p.desc||'',price:p.price,image:p.image}))
 const FREE_AT=HDK.freeAt>0?HDK.freeAt:Infinity
 function syncQty(id,qty){fetch(HDK.qtyUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':HDK.csrf},body:JSON.stringify({id,qty})}).then(()=>{try{window.Livewire&&Livewire.dispatch('cart-updated')}catch{}}).catch(()=>{})}
 const cardPage=!!document.querySelector('.gift-studio-page.card-page')
-const states=[['box','ورق التغليف'],['bow','الشريطة'],['edit','تصميم الكارت'],['mail','شكل الظرف']]
+const states=[['box',T('ورق التغليف')],['bow',T('الشريطة')],['edit',T('تصميم الكارت')],['mail',T('شكل الظرف')]]
 let state={qty:{4:1,3:1},wrap:9,bow:0,env:4,card:'free',text:'',step:0,top:false,ship:0}
 const storageKey='hdayak-satin-v2'
 try{const data=JSON.parse(sessionStorage.getItem(storageKey));if(data&&data.qty)Object.assign(state,data)}catch{}
@@ -41,8 +42,8 @@ else state.step=state.step===0?0:1
 function persist(){try{sessionStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=n=>n.toLocaleString('en-US')
-const price=n=>'<span class="price"><bdi>'+fmt(n)+'</bdi> <small>ج.م</small></span>'
-const currencies=[['اختار المحافظة',0],...HDK.governorates]
+const price=n=>'<span class="price"><bdi>'+fmt(n)+T('</bdi> <small>ج.م</small></span>')
+const currencies=[[T('اختار المحافظة'),0],...HDK.governorates]
 const delivery=()=>currencies[state.ship]?.[1]||0
 function totals(){
  const items=products.filter(p=>state.qty[p.id]>0)
@@ -54,16 +55,16 @@ function totals(){
  return {items,sub,wrap,count,shipping,card,total:sub+wrap+card+shipping}
 }
 function round(act,ic,desc,cl='',props=''){return '<button class="round '+cl+'" data-action="'+act+'" title="'+desc+'" aria-label="'+desc+'" '+props+'>'+icon(ic)+'</button>'}
-const wrapTitle=()=>paper.find(x=>x[0]===state.wrap)?.[1]||'بدون تغليف'
-const ribbonTitle=()=>ribbon[state.bow]||'بدون شريطة'
-const defaultMessage='كل سنة وإنت طيب'
+const wrapTitle=()=>paper.find(x=>x[0]===state.wrap)?.[1]||T('بدون تغليف')
+const ribbonTitle=()=>ribbon[state.bow]||T('بدون شريطة')
+const defaultMessage=T('كل سنة وإنت طيب')
 function giftScene(mode='main'){
  const hasCard=mode==='review'&&state.card!=='none'
- const angle=state.top?'عرض أمامي':'عرض من فوق'
+ const angle=state.top?T('عرض أمامي'):T('عرض من فوق')
  return '<div class="scene '+(hasCard?'with-card':'')+'">'+
- '<div class="gift"><canvas role="img" width="1672" height="941" data-wrap="'+state.wrap+'" data-bow="'+state.bow+'" data-top="'+state.top+'" aria-label="بوكس '+wrapTitle()+'، '+(state.bow>=0?'شريطة ستان '+ribbonTitle():ribbonTitle())+'"></canvas></div>'+
- (hasCard?'<div class="stationery"><img class="envelope" alt="ظرف '+env[state.env]+'" src="/gift-studio/assets/env'+state.env+'.webp"><canvas class="note drawn" data-face="0" width="1500" height="820" role="img" aria-label="غلاف كارت الهدية"></canvas></div>':'')+
- (mode==='main'?round('expand','expand','تكبير المعاينة','expand'):'')+
+ '<div class="gift"><canvas role="img" width="1672" height="941" data-wrap="'+state.wrap+'" data-bow="'+state.bow+'" data-top="'+state.top+T('" aria-label="بوكس ')+wrapTitle()+T('، ')+(state.bow>=0?T('شريطة ستان ')+ribbonTitle():ribbonTitle())+'"></canvas></div>'+
+ (hasCard?T('<div class="stationery"><img class="envelope" alt="ظرف ')+env[state.env]+'" src="/gift-studio/assets/env'+state.env+T('.webp"><canvas class="note drawn" data-face="0" width="1500" height="820" role="img" aria-label="غلاف كارت الهدية"></canvas></div>'):'')+
+ (mode==='main'?round('expand','expand',T('تكبير المعاينة'),'expand'):'')+
  round('angle','rotate',angle,'angle','aria-pressed="'+state.top+'"')+'</div>'
 }
 function samples(group,entries,chosen,cl){
@@ -79,8 +80,8 @@ function choiceHead(name,skip,id,selected){
 }
 function renderOptions(){
  const opt=$('#options')
- if(state.step===0)opt.innerHTML=choiceHead('اختار ورق التغليف','بدون تغليف','wrap',state.wrap===-1)+samples('wrap',paper,state.wrap,'papers')
- else if(state.step===1)opt.innerHTML=choiceHead('اختار لون شريطة الستان','بدون شريطة','bow',state.bow===-1)+samples('bow',pair(ribbon),state.bow,'reels')
+ if(state.step===0)opt.innerHTML=choiceHead(T('اختار ورق التغليف'),T('بدون تغليف'),'wrap',state.wrap===-1)+samples('wrap',paper,state.wrap,'papers')
+ else if(state.step===1)opt.innerHTML=choiceHead(T('اختار لون شريطة الستان'),T('بدون شريطة'),'bow',state.bow===-1)+samples('bow',pair(ribbon),state.bow,'reels')
 
 }
 function renderBuilder(){
@@ -91,18 +92,18 @@ function renderBuilder(){
 }
 function itemRow(p,shop=false){
  const n=state.qty[p.id]||0,action=(a,i,desc)=>'<button data-action="'+a+'" data-id="'+p.id+'" aria-label="'+desc+' '+p.name+'" '+(a==='less'&&n===1?'disabled':'')+' class="'+(a==='delete'?'trash':'')+'">'+icon(i)+'</button>'
- return '<div class="item"><img src="'+(p.image||'/gift-studio/assets/logo.png')+'" alt="'+escapeText(p.name)+'"><div class="item-desc"><div class="item-top"><h3>'+p.name+'</h3>'+(shop?'':action('delete','trash','حذف'))+'</div><p class="detail">'+p.desc+'</p><div class="item-line">'+price(p.price*(shop?1:n))+(shop?'<button class="add" data-action="add" data-id="'+p.id+'">'+icon('plus')+' إضافة'+(n?' ('+n+')':'')+'</button>':'<div class="qty">'+action('more','plus','زيادة كمية')+'<span>'+n+'</span>'+action('less','minus','تقليل كمية')+'</div>')+'</div></div></div>'
+ return '<div class="item"><img src="'+(p.image||'/gift-studio/assets/logo.png')+'" alt="'+escapeText(p.name)+'"><div class="item-desc"><div class="item-top"><h3>'+p.name+'</h3>'+(shop?'':action('delete','trash',T('حذف')))+'</div><p class="detail">'+p.desc+'</p><div class="item-line">'+price(p.price*(shop?1:n))+(shop?'<button class="add" data-action="add" data-id="'+p.id+'">'+icon('plus')+T(' إضافة')+(n?' ('+n+')':'')+'</button>':'<div class="qty">'+action('more','plus',T('زيادة كمية'))+'<span>'+n+'</span>'+action('less','minus',T('تقليل كمية'))+'</div>')+'</div></div></div>'
 }
 function costRow(label,value,cl=''){
  return '<div class="price-row '+cl+'"><span>'+label+'</span>'+(typeof value==='number'?price(value):'<span class="value">'+value+'</span>')+'</div>'
 }
 function bill(t,review=false){
- return '<div class="bill">'+costRow('إجمالي المنتجات',t.sub)+costRow('التغليف'+(state.bow>=0&&state.wrap>=0?' والشريطة':''),t.wrap||'بدون رسوم')+
- (cardPage||t.card||review?costRow('الكارت والظرف',t.card||(state.card==='none'?'بدون كارت':'مجانًا')):'')+
- costRow('التوصيل',t.sub>=FREE_AT?'مجانًا':t.shipping||'حسب المحافظة')+
- costRow((!t.shipping&&t.sub<FREE_AT&&isFinite(FREE_AT)?'الإجمالي <small>قبل الشحن</small>':'الإجمالي'),t.total,'total')+'</div>'
+ return '<div class="bill">'+costRow(T('إجمالي المنتجات'),t.sub)+costRow(T('التغليف')+(state.bow>=0&&state.wrap>=0?T(' والشريطة'):''),t.wrap||T('بدون رسوم'))+
+ (cardPage||t.card||review?costRow(T('الكارت والظرف'),t.card||(state.card==='none'?T('بدون كارت'):T('مجانًا'))):'')+
+ costRow(T('التوصيل'),t.sub>=FREE_AT?T('مجانًا'):t.shipping||T('حسب المحافظة'))+
+ costRow((!t.shipping&&t.sub<FREE_AT&&isFinite(FREE_AT)?T('الإجمالي <small>قبل الشحن</small>'):T('الإجمالي')),t.total,'total')+'</div>'
 }
-const countTitle=n=>n===1?'منتج واحد':n===2?'منتجين':n+' '+(n>10?'منتج':'منتجات')
+const countTitle=n=>n===1?T('منتج واحد'):n===2?T('منتجين'):n+' '+(n>10?T('منتج'):T('منتجات'))
 function renderSummary(){
  let t=totals()
  $('#layout').hidden=!t.count;$('#empty').hidden=!!t.count
@@ -110,17 +111,17 @@ function renderSummary(){
  $('#mobileBar').hidden=!t.count
  if(cardPage){document.body.classList.toggle('designing',state.step===2);$('#summary').classList.toggle('designer',state.step===2)}
  if(!t.count){
-  $('#empty').innerHTML='<div class="empty-box panel">'+icon('bag')+'<h2>سلتك فاضية لسه</h2><button class="primary" data-action="products">اختار هدية</button></div>'
+  $('#empty').innerHTML='<div class="empty-box panel">'+icon('bag')+T('<h2>سلتك فاضية لسه</h2><button class="primary" data-action="products">اختار هدية</button></div>')
   return
  }
  if(cardPage&&state.step===2){Cards.editor(t);return}
  const remain=FREE_AT-t.sub
- const btn='<button class="primary" data-action="next">'+icon(['bow','edit','mail','gift'][state.step])+['اختيار الشريطة','تصميم الكارت والظرف','اختيار شكل الظرف','اعتماد ومراجعة الطلب'][state.step]+'</button>'
- $('#summary').innerHTML='<div class="sec-head"><h2>ملخص الطلب</h2><span class="count-stroke">'+icon('bag')+countTitle(t.count)+'</span></div>'+
+ const btn='<button class="primary" data-action="next">'+icon(['bow','edit','mail','gift'][state.step])+[T('اختيار الشريطة'),T('تصميم الكارت والظرف'),T('اختيار شكل الظرف'),T('اعتماد ومراجعة الطلب')][state.step]+'</button>'
+ $('#summary').innerHTML=T('<div class="sec-head"><h2>ملخص الطلب</h2><span class="count-stroke">')+icon('bag')+countTitle(t.count)+'</span></div>'+
  t.items.map(p=>itemRow(p)).join('')+
- (isFinite(FREE_AT)?'<div class="shipping"><div class="truck">'+icon('truck')+'<span>'+(remain>0?'فاضلك <strong>'+fmt(remain)+' ج.م</strong> على الشحن المجاني':'مبروك! هديتك ليها <strong>شحن مجاني</strong>')+'</span></div><div class="progress"><b style="width:'+Math.min(100,t.sub/FREE_AT*100)+'%"></b></div></div>':'')+
+ (isFinite(FREE_AT)?'<div class="shipping"><div class="truck">'+icon('truck')+'<span>'+(remain>0?T('فاضلك <strong>')+fmt(remain)+T(' ج.م</strong> على الشحن المجاني'):T('مبروك! هديتك ليها <strong>شحن مجاني</strong>'))+'</span></div><div class="progress"><b style="width:'+Math.min(100,t.sub/FREE_AT*100)+'%"></b></div></div>':'')+
  bill(t)+btn
- $('#mobileBar').innerHTML='<button class="mini-total" data-action="cart">'+(t.shipping||t.sub>=3000?'الإجمالي':'قبل الشحن')+price(t.total)+'</button>'+btn
+ $('#mobileBar').innerHTML='<button class="mini-total" data-action="cart">'+(t.shipping||t.sub>=3000?T('الإجمالي'):T('قبل الشحن'))+price(t.total)+'</button>'+btn
 }
 function render(){
  renderBuilder();renderSummary();persist()
@@ -129,7 +130,7 @@ const modal=$('#modal')
 render()
 function showModal(kind,heading,html){
  modal.className=kind
- $('#popup').innerHTML='<div class="modal-head"><h2 id="dialogTitle">'+heading+'</h2>'+round('close','close','إغلاق')+'</div>'+html
+ $('#popup').innerHTML='<div class="modal-head"><h2 id="dialogTitle">'+heading+'</h2>'+round('close','close',T('إغلاق'))+'</div>'+html
  GiftStudio.mount()
  if(cardPage)Cards.mount()
  modal.setAttribute('aria-labelledby','dialogTitle')
@@ -138,18 +139,18 @@ function showModal(kind,heading,html){
 let lastExport;modal.addEventListener('close',()=>{document.body.classList.remove('no-scroll');if(lastExport)URL.revokeObjectURL(lastExport)})
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
 function catalog(){
- showModal('catalog','كمّل تسوّق',products.map(p=>itemRow(p,true)).join('')+'<button class="primary" data-action="close">رجوع للسلة ('+totals().count+')</button>')
+ showModal('catalog',T('كمّل تسوّق'),products.map(p=>itemRow(p,true)).join('')+T('<button class="primary" data-action="close">رجوع للسلة (')+totals().count+')</button>')
 }
 function review(){
  const t=totals()
- const labels=[wrapTitle(),ribbonTitle(),state.card==='none'?'بدون كارت':'تصميم الكارت',state.card==='none'?'اختيار الظرف':'ظرف '+env[state.env]]
- showModal('review','مراجعة الهدية','<div class="review-grid"><div><div id="reviewShot">'+giftScene('review')+'</div>'+Cards.reviewFaces()+'<div class="edits">'+labels.map((a,i)=>'<button class="review-edit" data-action="step" data-step="'+i+'">'+icon(states[i][0])+a+icon('edit')+'</button>').join('')+'</div></div>'+
+ const labels=[wrapTitle(),ribbonTitle(),state.card==='none'?T('بدون كارت'):T('تصميم الكارت'),state.card==='none'?T('اختيار الظرف'):T('ظرف ')+env[state.env]]
+ showModal('review',T('مراجعة الهدية'),'<div class="review-grid"><div><div id="reviewShot">'+giftScene('review')+'</div>'+Cards.reviewFaces()+'<div class="edits">'+labels.map((a,i)=>'<button class="review-edit" data-action="step" data-step="'+i+'">'+icon(states[i][0])+a+icon('edit')+'</button>').join('')+'</div></div>'+
  '<div class="review-details">'+t.items.map(p=>costRow(p.name+' × '+state.qty[p.id],p.price*state.qty[p.id])).join('')+
- '<label for="province">محافظة التوصيل</label><div class="select"><select id="province">'+currencies.map(([a,v],i)=>'<option value="'+i+'" '+(i===state.ship?'selected':'')+'>'+a+(i?' · '+(t.sub<FREE_AT?v+' ج.م':'شحن مجاني'):'')+'</option>').join('')+'</select>'+icon('down')+'</div><div id="finalBill">'+reviewBill(t)+'</div><button class="primary" data-action="checkout">'+icon('gift')+'إتمام الطلب</button><button class="light-btn" data-action="save">'+icon('save')+'حفظ صورة الهدية</button></div></div>')
+ T('<label for="province">محافظة التوصيل</label><div class="select"><select id="province">')+currencies.map(([a,v],i)=>'<option value="'+i+'" '+(i===state.ship?'selected':'')+'>'+a+(i?' · '+(t.sub<FREE_AT?v+T(' ج.م'):T('شحن مجاني')):'')+'</option>').join('')+'</select>'+icon('down')+'</div><div id="finalBill">'+reviewBill(t)+'</div><button class="primary" data-action="checkout">'+icon('gift')+T('إتمام الطلب</button><button class="light-btn" data-action="save">')+icon('save')+T('حفظ صورة الهدية</button></div></div>'))
 }
-function reviewBill(t){return (state.ship?'<p class="eta">'+icon('truck')+'التوصيل خلال '+(state.ship<=2?'١–٣':'٣–٥')+' أيام عمل</p>':'')+bill(t,true)}
+function reviewBill(t){return (state.ship?'<p class="eta">'+icon('truck')+T('التوصيل خلال ')+(state.ship<=2?T('١–٣'):T('٣–٥'))+T(' أيام عمل</p>'):'')+bill(t,true)}
 function zoom(){
- showModal('zoom','معاينة الهدية','<div id="large">'+giftScene('zoom')+'</div><button class="light-btn" data-action="save">'+icon('save')+'حفظ صورة الهدية</button>')
+ showModal('zoom',T('معاينة الهدية'),'<div id="large">'+giftScene('zoom')+'</div><button class="light-btn" data-action="save">'+icon('save')+T('حفظ صورة الهدية</button>'))
 }
 function updateShot(){
  if(!cardPage)$('#center').innerHTML=giftScene()
@@ -164,7 +165,7 @@ function flash(target){
 let timeout,undo
 function toast(message,action=null){
  clearTimeout(timeout);undo=action;const t=$('#toast')
- t.innerHTML=message+(action?'<button data-action="undo">تراجع</button>':'')
+ t.innerHTML=message+(action?T('<button data-action="undo">تراجع</button>'):'')
  t.hidden=false;timeout=setTimeout(()=>t.hidden=true,4600)
 }
 function changeStep(step,record=true){
@@ -216,7 +217,7 @@ document.addEventListener('click',e=>{
    if(!totals().count)state.step=cardPage?2:0
    renderSummary();persist()
    if(a==='add'){if(cardPage)renderBuilder();catalog();flash('#count')}
-   if(a==='delete')toast('اتشال المنتج من السلة',()=>{state.qty[id]=old;syncQty(id,old);render();})
+   if(a==='delete')toast(T('اتشال المنتج من السلة'),()=>{state.qty[id]=old;syncQty(id,old);render();})
    if(!totals().count)renderBuilder()
    break
   }
@@ -241,7 +242,7 @@ document.addEventListener('click',e=>{
  }
 })
 async function savePreview(btn){
- const prev=btn.innerHTML;btn.disabled=true;btn.textContent='جاري الحفظ…'
+ const prev=btn.innerHTML;btn.disabled=true;btn.textContent=T('جاري الحفظ…')
  try{
   const stage=$('#popup .scene'),images=[...stage.querySelectorAll('img')],envOn=stage.classList.contains('with-card')
   const surface=stage.querySelector('canvas')
@@ -258,13 +259,13 @@ async function savePreview(btn){
   if(lastExport)URL.revokeObjectURL(lastExport)
   lastExport=url
   const fromReview=modal.classList.contains('review')
-  showModal('export','صورة الهدية','<img class="exported" alt="صورة هديتك" src="'+url+'"><div class="export-actions"><a class="primary" href="'+url+'" download="Hdayak-Gift.png">'+icon('save')+'تنزيل الصورة PNG</a><button class="light-btn" data-action="'+(fromReview?'backReview':'close')+'">'+(fromReview?'مراجعة الطلب':'رجوع للتعديل')+'</button></div>')
+  showModal('export',T('صورة الهدية'),T('<img class="exported" alt="صورة هديتك" src="')+url+'"><div class="export-actions"><a class="primary" href="'+url+'" download="Hdayak-Gift.png">'+icon('save')+T('تنزيل الصورة PNG</a><button class="light-btn" data-action="')+(fromReview?'backReview':'close')+'">'+(fromReview?T('مراجعة الطلب'):T('رجوع للتعديل'))+'</button></div>')
   modal.scrollTop=0
- }catch{btn.textContent='تعذّر الحفظ، جرّب تاني'}
+ }catch{btn.textContent=T('تعذّر الحفظ، جرّب تاني')}
  finally{setTimeout(()=>{btn.innerHTML=prev;btn.disabled=false},1800)}
 }
 async function submitOrder(btn){
- const prev=btn.innerHTML;btn.disabled=true;btn.textContent='ثواني بنجهّز طلبك…'
+ const prev=btn.innerHTML;btn.disabled=true;btn.textContent=T('ثواني بنجهّز طلبك…')
  try{
   Cards.store()
   const body={wrap:state.wrap,bow:state.bow,env:state.env,card:state.card,faces:null}
@@ -279,5 +280,5 @@ async function submitOrder(btn){
   const r=await fetch(HDK.confirmUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':HDK.csrf},body:JSON.stringify(body)})
   if(!r.ok)throw 0
   location.href=HDK.checkoutUrl
- }catch{btn.innerHTML=prev;btn.disabled=false;toast('حصلت مشكلة، جرّب تاني')}
+ }catch{btn.innerHTML=prev;btn.disabled=false;toast(T('حصلت مشكلة، جرّب تاني'))}
 }

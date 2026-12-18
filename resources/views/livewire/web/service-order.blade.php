@@ -3,24 +3,24 @@
         {{-- نجاح --}}
         <div class="mx-auto max-w-md rounded-3xl border border-sand bg-surface p-10 text-center shadow-sm">
             <span class="mx-auto flex size-20 items-center justify-center rounded-full bg-[#E8F5E9] text-4xl">🎉</span>
-            <h1 class="mt-5 text-2xl font-extrabold text-ink">طلبك وصلنا!</h1>
+            <h1 class="mt-5 text-2xl font-extrabold text-ink">{{ __('طلبك وصلنا!') }}</h1>
             <p class="mt-2 text-sm leading-relaxed text-mocha">
-                استلمنا تصميمك لخدمة "{{ $service->name }}" — فريقنا هيراجعه ويتواصل معاك على
-                <span dir="ltr" class="font-extrabold">{{ $phone }}</span> بالسعر والتفاصيل قريب جدًا.
+                {{ __('استلمنا تصميمك لخدمة ":name" — فريقنا هيراجعه ويتواصل معاك على', ['name' => $service->name]) }}
+                <span dir="ltr" class="font-extrabold">{{ $phone }}</span> {{ __('بالسعر والتفاصيل قريب جدًا.') }}
             </p>
             <a href="{{ route('web.home') }}" wire:navigate class="mt-7 inline-block rounded-lg bg-brand px-10 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark">
-                ارجع للرئيسية
+                {{ __('ارجع للرئيسية') }}
             </a>
         </div>
     @else
         <nav class="flex items-center gap-2 text-xs font-bold text-mocha/70">
-            <a href="{{ route('web.home') }}" wire:navigate class="hover:text-brand">الرئيسية</a>
+            <a href="{{ route('web.home') }}" wire:navigate class="hover:text-brand">{{ __('الرئيسية') }}</a>
             <span>/</span>
             <span class="text-ink">{{ $service->name }}</span>
         </nav>
 
         <h1 class="mt-4 text-3xl font-extrabold text-ink">{{ $service->name }} ✨</h1>
-        <p class="mt-1 text-sm text-mocha">ارفع صورتك وشوفها على المنتج قبل ما تطلب — واكتبلنا أي تفاصيل في دماغك</p>
+        <p class="mt-1 text-sm text-mocha">{{ __('ارفع صورتك وشوفها على المنتج قبل ما تطلب — واكتبلنا أي تفاصيل في دماغك') }}</p>
 
         <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2" x-data="{ url: null }">
             {{-- ===== المعاينة الحية ===== --}}
@@ -43,7 +43,7 @@
                         <g x-show="! url">
                             <rect x="78" y="100" width="134" height="130" rx="8" fill="none" stroke="#D81D35" stroke-width="2" stroke-dasharray="7 6" opacity="0.45"/>
                             <text x="145" y="160" text-anchor="middle" font-size="34" opacity="0.6">🖼️</text>
-                            <text x="145" y="192" text-anchor="middle" font-size="12" fill="#5C403C" opacity="0.7">صورتك هتظهر هنا</text>
+                            <text x="145" y="192" text-anchor="middle" font-size="12" fill="#5C403C" opacity="0.7">{{ __('صورتك هتظهر هنا') }}</text>
                         </g>
                         {{-- ظل الانحناء --}}
                         <rect x="60" y="72" width="22" height="176" fill="url(#mugShadeR)" clip-path="none"/>
@@ -75,13 +75,13 @@
                         <g x-show="! url">
                             <rect x="105" y="120" width="130" height="150" rx="6" fill="none" stroke="#D81D35" stroke-width="2" stroke-dasharray="7 6" opacity="0.45"/>
                             <text x="170" y="185" text-anchor="middle" font-size="36" opacity="0.6">🖼️</text>
-                            <text x="170" y="220" text-anchor="middle" font-size="12" fill="#5C403C" opacity="0.7">صورتك هتظهر هنا</text>
+                            <text x="170" y="220" text-anchor="middle" font-size="12" fill="#5C403C" opacity="0.7">{{ __('صورتك هتظهر هنا') }}</text>
                         </g>
                     </svg>
                 @endif
 
                 <p class="mt-5 text-center text-xs font-bold text-mocha/70">
-                    دي معاينة تقريبية — فريقنا بيظبط التصميم النهائي معاك قبل التنفيذ 🎨
+                    {{ __('دي معاينة تقريبية — فريقنا بيظبط التصميم النهائي معاك قبل التنفيذ 🎨') }}
                 </p>
             </div>
 
@@ -92,8 +92,8 @@
                     class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-brand/40 bg-surface p-8 text-center transition hover:border-brand hover:bg-blush/40"
                 >
                     <span class="text-3xl">📤</span>
-                    <span class="text-sm font-extrabold text-ink" x-text="url ? 'تمام! تحب تغير الصورة؟ دوس تاني' : 'ارفع الصورة اللي عايزها على المنتج'"></span>
-                    <span class="text-xs text-mocha/70">JPG أو PNG — لحد 4 ميجا</span>
+                    <span class="text-sm font-extrabold text-ink" x-text="url ? {{ \Illuminate\Support\Js::from(__('تمام! تحب تغير الصورة؟ دوس تاني')) }} : {{ \Illuminate\Support\Js::from(__('ارفع الصورة اللي عايزها على المنتج')) }}"></span>
+                    <span class="text-xs text-mocha/70">{{ __('JPG أو PNG — لحد 4 ميجا') }}</span>
                     <input
                         type="file"
                         accept="image/*"
@@ -102,24 +102,24 @@
                         x-on:change="$event.target.files[0] && (url = URL.createObjectURL($event.target.files[0]))"
                     >
                 </label>
-                <div wire:loading wire:target="photo" class="text-center text-xs font-bold text-brand">جاري رفع الصورة…</div>
+                <div wire:loading wire:target="photo" class="text-center text-xs font-bold text-brand">{{ __('جاري رفع الصورة…') }}</div>
 
                 {{-- ملاحظات --}}
                 <textarea
                     wire:model="notes"
                     rows="3"
                     maxlength="1000"
-                    placeholder="ملاحظاتك… (المقاس، اللون، مكان الطباعة، أي تفاصيل تانية) ✍️"
+                    placeholder="{{ __('ملاحظاتك… (المقاس، اللون، مكان الطباعة، أي تفاصيل تانية) ✍️') }}"
                     class="w-full rounded-2xl border border-sand bg-surface p-4 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none"
                 ></textarea>
 
                 {{-- بيانات التواصل --}}
                 <div class="grid gap-3 sm:grid-cols-2">
-                    <input type="text" wire:model="name" placeholder="الاسم"
+                    <input type="text" wire:model="name" placeholder="{{ __('الاسم') }}"
                         class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
-                    <input type="tel" wire:model="phone" placeholder="رقم الموبايل"
+                    <input type="tel" wire:model="phone" placeholder="{{ __('رقم الموبايل') }}"
                         class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none">
-                    <input type="email" wire:model="email" placeholder="البريد الإلكتروني (اختياري)" dir="ltr" style="text-align: right;"
+                    <input type="email" wire:model="email" placeholder="{{ __('البريد الإلكتروني (اختياري)') }}" dir="ltr" style="text-align: right;"
                         class="w-full rounded-2xl border border-sand bg-surface px-5 py-3 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none sm:col-span-2">
                 </div>
 
@@ -133,11 +133,11 @@
                     wire:loading.attr="disabled"
                     class="w-full rounded-lg bg-brand py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
                 >
-                    <span wire:loading.remove wire:target="submit">ابعت طلبك واحنا نكلمك 🎁</span>
-                    <span wire:loading wire:target="submit">ثواني…</span>
+                    <span wire:loading.remove wire:target="submit">{{ __('ابعت طلبك واحنا نكلمك 🎁') }}</span>
+                    <span wire:loading wire:target="submit">{{ __('ثواني…') }}</span>
                 </button>
 
-                <p class="text-center text-xs text-mocha/60">من غير أي التزام — بنراجع التصميم ونبعتلك السعر الأول</p>
+                <p class="text-center text-xs text-mocha/60">{{ __('من غير أي التزام — بنراجع التصميم ونبعتلك السعر الأول') }}</p>
             </div>
         </div>
     @endif

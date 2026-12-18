@@ -41,7 +41,7 @@ class OrderShow extends Component
             return $this->redirect(\App\Services\Paymob::checkoutUrl($this->order));
         } catch (\Throwable $e) {
             report($e);
-            $this->error = 'حصلت مشكلة في فتح صفحة الدفع — جرب تاني بعد شوية';
+            $this->error = __('حصلت مشكلة في فتح صفحة الدفع — جرب تاني بعد شوية');
         }
     }
 
@@ -61,7 +61,7 @@ class OrderShow extends Component
         $this->confirmingCancel = false;
 
         if ($this->order->status !== 'pending') {
-            $this->error = 'الطلب دخل مرحلة التجهيز ومينفعش يتلغي — كلمنا وإحنا نظبطك';
+            $this->error = __('الطلب دخل مرحلة التجهيز ومينفعش يتلغي — كلمنا وإحنا نظبطك');
 
             return;
         }

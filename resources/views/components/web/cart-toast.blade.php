@@ -24,7 +24,7 @@
     }"
     x-on:cart-added.window="open($event.detail)"
     x-on:keydown.escape.window="show = false"
-    class="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4 sm:inset-x-auto sm:left-6 sm:justify-end sm:px-0"
+    class="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4 sm:inset-x-auto sm:end-6 sm:justify-end sm:px-0"
     aria-live="polite"
 >
     <div
@@ -47,13 +47,13 @@
                 <span class="flex size-6 items-center justify-center rounded-full bg-white/20">
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
                 </span>
-                <p class="text-sm font-extrabold">اتضافت لسلة الهدايا 🎁</p>
+                <p class="text-sm font-extrabold">{{ __('اتضافت لسلة الهدايا 🎁') }}</p>
             </div>
             <button
                 type="button"
                 x-on:click="show = false"
                 class="flex size-7 items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white"
-                aria-label="إغلاق"
+                aria-label="{{ __('إغلاق') }}"
             >
                 <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
@@ -71,14 +71,14 @@
                 <span
                     x-show="item.qty > 1"
                     x-text="'×' + item.qty"
-                    class="absolute -top-2 -right-2 rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-extrabold text-ink shadow"
+                    class="absolute -top-2 -start-2 rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-extrabold text-ink shadow"
                 ></span>
             </div>
             <div class="min-w-0 flex-1">
                 <p class="line-clamp-2 text-sm font-bold leading-snug text-ink" x-text="item.name"></p>
                 <p class="mt-1 text-base font-extrabold text-brand">
                     <span x-text="price(item.price)"></span>
-                    <span class="text-xs font-bold text-mocha">ج.م</span>
+                    <span class="text-xs font-bold text-mocha">{{ __('ج.م') }}</span>
                 </p>
             </div>
         </div>
@@ -91,7 +91,7 @@
                 x-on:click="show = false"
                 class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-extrabold text-white shadow-md shadow-brand/25 transition hover:bg-brand-dark"
             >
-                عرض السلة
+                {{ __('عرض السلة') }}
                 <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs" x-text="item.count"></span>
             </a>
             <button
@@ -99,7 +99,7 @@
                 x-on:click="show = false"
                 class="rounded-xl border border-sand px-4 py-2.5 text-sm font-bold text-mocha transition hover:bg-cream"
             >
-                كمّل تسوق
+                {{ __('كمّل تسوق') }}
             </button>
         </div>
 

@@ -1,23 +1,23 @@
 <div class="mx-auto max-w-md">
     <div class="rounded-3xl border border-sand bg-surface p-8 shadow-sm">
         <div class="text-center">
-            <img src="{{ asset('images/logo-red.png') }}" alt="هداياك" class="mx-auto h-14 w-auto">
-            <h1 class="mt-4 text-2xl font-extrabold text-ink">أهلًا بيك تاني 👋</h1>
-            <p class="mt-1 text-sm text-mocha">سجل دخولك وكمّل فرحتك</p>
+            <img src="{{ asset('images/logo-red.png') }}" alt="{{ __('هداياك') }}" class="mx-auto h-14 w-auto">
+            <h1 class="mt-4 text-2xl font-extrabold text-ink">{{ __('أهلًا بيك تاني 👋') }}</h1>
+            <p class="mt-1 text-sm text-mocha">{{ __('سجل دخولك وكمّل فرحتك') }}</p>
         </div>
 
         <form wire:submit="submit" class="mt-7 space-y-4">
             <input
                 type="text"
                 wire:model="login"
-                placeholder="الإيميل أو رقم الموبايل"
+                placeholder="{{ __('الإيميل أو رقم الموبايل') }}"
                 autocomplete="username"
                 class="w-full rounded-2xl border border-sand bg-cream px-5 py-3.5 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none"
             >
             <input
                 type="password"
                 wire:model="password"
-                placeholder="كلمة السر"
+                placeholder="{{ __('كلمة السر') }}"
                 autocomplete="current-password"
                 class="w-full rounded-2xl border border-sand bg-cream px-5 py-3.5 text-sm font-bold text-ink placeholder:text-mocha/50 focus:border-brand focus:outline-none"
             >
@@ -31,14 +31,14 @@
                 wire:loading.attr="disabled"
                 class="w-full rounded-lg bg-brand py-3.5 text-base font-extrabold text-white shadow-lg transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
             >
-                <span wire:loading.remove>تسجيل الدخول</span>
-                <span wire:loading>ثواني…</span>
+                <span wire:loading.remove>{{ __('تسجيل الدخول') }}</span>
+                <span wire:loading>{{ __('ثواني…') }}</span>
             </button>
         </form>
 
         <p class="mt-5 text-center text-sm font-bold text-mocha">
-            معندكش حساب؟
-            <a href="{{ route('web.register') }}" wire:navigate class="text-brand hover:underline">سجّل من هنا</a>
+            {{ __('معندكش حساب؟') }}
+            <a href="{{ route('web.register') }}" wire:navigate class="text-brand hover:underline">{{ __('سجّل من هنا') }}</a>
         </p>
     </div>
 </div>

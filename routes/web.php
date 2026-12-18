@@ -50,3 +50,10 @@ Route::view('/returns', 'pages.returns')->name('web.returns');
 
 // رجوع العميل من صفحة دفع Paymob
 Route::get('/payment/return', [\App\Http\Controllers\PaymobController::class, 'return'])->name('paymob.return');
+
+Route::get('/lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['ar', 'en'], true), 404);
+    session()->put('locale', $locale);
+
+    return redirect()->back()->withCookie(cookie('hdk_lang', $locale, 60 * 24 * 365));
+})->name('web.lang');

@@ -109,10 +109,10 @@ class Checkout extends Component
                     'guestEmail' => 'required|email',
                 ],
                 [
-                    'guestName.required' => 'اكتب اسمك',
-                    'guestPhone.required' => 'اكتب رقم موبايلك',
-                    'guestEmail.required' => 'اكتب بريدك الإلكتروني عشان نبعتلك تأكيد الطلب',
-                    'guestEmail.email' => 'البريد الإلكتروني مش صحيح',
+                    'guestName.required' => __('اكتب اسمك'),
+                    'guestPhone.required' => __('اكتب رقم موبايلك'),
+                    'guestEmail.required' => __('اكتب بريدك الإلكتروني عشان نبعتلك تأكيد الطلب'),
+                    'guestEmail.email' => __('البريد الإلكتروني مش صحيح'),
                 ],
             );
 
@@ -122,7 +122,7 @@ class Checkout extends Component
 
             if ($existing) {
                 session(['url.intended' => route('web.checkout')]);
-                $this->error = 'الرقم أو الإيميل دا مسجل عندنا قبل كدا — سجل دخولك وهتلاقي كل حاجة محفوظة ليك';
+                $this->error = __('الرقم أو الإيميل دا مسجل عندنا قبل كدا — سجل دخولك وهتلاقي كل حاجة محفوظة ليك');
 
                 return;
             }
@@ -146,7 +146,7 @@ class Checkout extends Component
         if ($this->showNewAddress || ! $this->addressId) {
             $this->validate(
                 ['governorateId' => 'required|exists:governorates,id', 'area' => 'required', 'street' => 'required'],
-                ['governorateId.required' => 'اختار المحافظة عشان نحسب الشحن', 'area.required' => 'اكتب المنطقة', 'street.required' => 'اكتب الشارع'],
+                ['governorateId.required' => __('اختار المحافظة عشان نحسب الشحن'), 'area.required' => __('اكتب المنطقة'), 'street.required' => __('اكتب الشارع')],
             );
 
             $address = $user->addresses()->create([
@@ -168,14 +168,14 @@ class Checkout extends Component
             $this->validate(
                 ['recipientName' => 'required', 'recipientPhone' => 'required'],
                 [
-                    'recipientName.required' => 'اكتب اسم المستلم — الهدية رايحة لمين؟',
-                    'recipientPhone.required' => 'اكتب رقم موبايل المستلم',
+                    'recipientName.required' => __('اكتب اسم المستلم — الهدية رايحة لمين؟'),
+                    'recipientPhone.required' => __('اكتب رقم موبايل المستلم'),
                 ],
             );
         }
 
         if ($this->paymentMethod === 'card' && ! \App\Services\Paymob::enabled()) {
-            $this->error = 'الدفع بالبطاقة غير متاح حالياً — اختار وسيلة دفع تانية';
+            $this->error = __('الدفع بالبطاقة غير متاح حالياً — اختار وسيلة دفع تانية');
 
             return;
         }

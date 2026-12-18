@@ -55,7 +55,7 @@ class ProductShow extends Component
                 'myRating' => 'required|integer|min:1|max:5',
                 'reviewComment' => 'nullable|string|max:1000',
             ],
-            ['myRating.min' => 'اختار عدد النجوم الأول ⭐'],
+            ['myRating.min' => __('اختار عدد النجوم الأول ⭐')],
         );
 
         Review::create([

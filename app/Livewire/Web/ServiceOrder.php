@@ -59,12 +59,12 @@ class ServiceOrder extends Component
                 'email' => 'nullable|email',
             ],
             [
-                'photo.required' => 'ارفع الصورة اللي عايزها على المنتج الأول',
-                'photo.image' => 'الملف لازم يكون صورة',
-                'photo.max' => 'أقصى حجم للصورة 4 ميجا',
-                'name.required' => 'اكتب اسمك',
-                'phone.required' => 'اكتب رقم موبايلك عشان نتواصل معاك',
-                'email.email' => 'البريد الإلكتروني مش صحيح',
+                'photo.required' => __('ارفع الصورة اللي عايزها على المنتج الأول'),
+                'photo.image' => __('الملف لازم يكون صورة'),
+                'photo.max' => __('أقصى حجم للصورة 4 ميجا'),
+                'name.required' => __('اكتب اسمك'),
+                'phone.required' => __('اكتب رقم موبايلك عشان نتواصل معاك'),
+                'email.email' => __('البريد الإلكتروني مش صحيح'),
             ],
         );
 
