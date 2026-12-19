@@ -33,12 +33,12 @@ class OrderShow extends Component
         if ($this->order->payment_method !== 'card'
             || ! in_array($this->order->payment_status, ['pending', 'failed'], true)
             || $this->order->status === 'cancelled'
-            || ! \App\Services\Paymob::enabled()) {
+            || ! \App\Services\Kashier::enabled()) {
             return;
         }
 
         try {
-            return $this->redirect(\App\Services\Paymob::checkoutUrl($this->order));
+            return $this->redirect(\App\Services\Kashier::checkoutUrl($this->order));
         } catch (\Throwable $e) {
             report($e);
             $this->error = __('حصلت مشكلة في فتح صفحة الدفع — جرب تاني بعد شوية');

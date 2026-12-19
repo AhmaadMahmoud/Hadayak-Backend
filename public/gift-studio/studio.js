@@ -1,5 +1,5 @@
 // 1500 x 820 print surface. All coordinates and transformations belong to the card, not the viewport.
-const T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
+var T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
 const Cards=(()=>{
  const W=1500,H=820,faces=[T('الغلاف'),T('من جوّه')],colors=['#fffaf0','#fbe1e4','#eddbc1','#541429','#132a47','#124937'],names=[T('كريمي'),T('وردي حالم'),T('رملي دافي'),T('عنابي ملكي'),T('كحلي ليلي'),T('زمردي')]
  const inks=['#a01838','#b27c22','#36262a','#fff6dc'],fonts=['Cairo','Naskh','Kufi','Ruqaa'],stickers=['🎁','❤️','🌹','✨','🎉','🎂','💍','🦋','🌙','⭐','🎈','💐']

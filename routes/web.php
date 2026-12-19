@@ -51,6 +51,9 @@ Route::view('/returns', 'pages.returns')->name('web.returns');
 // رجوع العميل من صفحة دفع Paymob
 Route::get('/payment/return', [\App\Http\Controllers\PaymobController::class, 'return'])->name('paymob.return');
 
+// رجوع العميل من صفحة دفع Kashier
+Route::get('/payment/kashier/return', [\App\Http\Controllers\KashierController::class, 'return'])->name('kashier.return');
+
 Route::get('/lang/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['ar', 'en'], true), 404);
     session()->put('locale', $locale);

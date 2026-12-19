@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s)
 const HDK=window.HDK
-const T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
+var T=s=>(window.HDK&&HDK.i18n&&HDK.i18n[s])||s
 const paths={
  user:'<circle cx="12" cy="7.5" r="4.2"/><path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/>',
  bag:'<path d="M5 7h14a1 1 0 0 1 1 .9l1 11.5a2 2 0 0 1-2 2.1H5a2 2 0 0 1-2-2.1L4 8a1 1 0 0 1 1-1Z"/><path d="M8.5 9V6a3.5 3.5 0 1 1 7 0v3"/>',

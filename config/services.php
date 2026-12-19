@@ -18,6 +18,13 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'kashier' => [
+        'merchant_id' => env('KASHIER_MERCHANT_ID'),
+        'api_key' => env('KASHIER_API_KEY'),
+        'secret_key' => env('KASHIER_SECRET_KEY'),
+        'mode' => env('KASHIER_MODE', 'test'),
+    ],
+
     'paymob' => [
         'secret_key' => env('PAYMOB_SECRET_KEY'),
         'public_key' => env('PAYMOB_PUBLIC_KEY'),

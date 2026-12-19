@@ -91,7 +91,7 @@ class Checkout extends Component
     {
         $cod = (bool) (int) Setting::get('cod_enabled', 0);
 
-        if (($method === 'card' && \App\Services\Paymob::enabled()) || ($method === 'cod' && $cod)) {
+        if (($method === 'card' && \App\Services\Kashier::enabled()) || ($method === 'cod' && $cod)) {
             $this->paymentMethod = $method;
         }
     }
@@ -174,7 +174,7 @@ class Checkout extends Component
             );
         }
 
-        if ($this->paymentMethod === 'card' && ! \App\Services\Paymob::enabled()) {
+        if ($this->paymentMethod === 'card' && ! \App\Services\Kashier::enabled()) {
             $this->error = __('الدفع بالبطاقة غير متاح حالياً — اختار وسيلة دفع تانية');
 
             return;
@@ -214,7 +214,7 @@ class Checkout extends Component
 
         if ($this->paymentMethod === 'card') {
             try {
-                return $this->redirect(\App\Services\Paymob::checkoutUrl($order));
+                return $this->redirect(\App\Services\Kashier::checkoutUrl($order));
             } catch (\Throwable $e) {
                 report($e);
                 session()->flash('payment_result', 'init_failed');
@@ -251,7 +251,7 @@ class Checkout extends Component
             'freeShipping' => $freeShipping,
             'deliveryDays' => $selectedGov?->delivery_days,
             'codEnabled' => (bool) (int) Setting::get('cod_enabled', 0),
-            'cardEnabled' => \App\Services\Paymob::enabled(),
+            'cardEnabled' => \App\Services\Kashier::enabled(),
         ]);
     }
 }

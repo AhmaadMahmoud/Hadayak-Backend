@@ -47,3 +47,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // ===== Paymob: إشعار نتيجة الدفع =====
 Route::post('/paymob/webhook', [\App\Http\Controllers\PaymobController::class, 'webhook'])->name('paymob.webhook');
+
+// ===== Kashier: إشعار نتيجة الدفع =====
+Route::post('/kashier/webhook', [\App\Http\Controllers\KashierController::class, 'webhook'])->name('kashier.webhook');
